@@ -8,19 +8,20 @@
       "category": "Emulator Game Manager & Save Editor for Windows",
       "spotlight": {
         "label": "New",
-        "title": "Keepsake 1.1 is out of testing",
-        "text": "After 23 test builds, the emulator game manager and save editor is ready for everyone: ten emulators in one library, save editors for five games, Big Picture for your controller, and trophies."
+        "title": "Keepsake 1.2.3: Fix FPS for RPCS3 games",
+        "text": "One button writes performance settings into a game's own RPCS3 configuration, with settings and patches made for God of War: Ascension and Grand Theft Auto IV, and Undo puts everything back. Plus a save editor for LEGO Batman 2: DC Super Heroes."
       },
       "tagline": "Your emulator games and saves, in one place.",
-      "description": "Keepsake is an emulator game manager and save editor for Windows. It brings the games and saves from ten emulators, including RPCS3, Lichii, Dolphin, Cemu and Vita3K, into one library with each game's artwork, starts any game in one click or from your controller in Big Picture, and edits the saves of five supported games in an editor built for each one. No hex editor, and a backup before every change.",
-      "metaDescription": "Keepsake is a free emulator game manager and save editor for Windows. One library for RPCS3, Lichii, Fritchii, Dolphin, Cemu, Vita3K and more, save editors for LEGO Batman, LEGO Indiana Jones, LEGO Pirates and two Zelda games, and real PS3 save decryption.",
+      "description": "Keepsake is an emulator game manager and save editor for Windows. It brings the games and saves from ten emulators, including RPCS3, Lichii, Dolphin, Cemu and Vita3K, into one library with each game's artwork, starts any game in one click or from your controller in Big Picture, and edits the saves of six supported games in an editor built for each one. No hex editor, and a backup before every change.",
+      "metaDescription": "Keepsake is a free emulator game manager and save editor for Windows. One library for RPCS3, Lichii, Fritchii, Dolphin, Cemu, Vita3K and more, save editors for LEGO Batman, LEGO Batman 2, LEGO Indiana Jones, LEGO Pirates and two Zelda games, a one-click FPS fix for RPCS3 games, and real PS3 save decryption.",
       "platforms": [
         "Windows"
       ],
       "stack": "Tauri 2 · Rust",
       "highlights": [
         "Ten emulators, from PS3 and Switch 2 to Game Boy, in one library",
-        "Save editors for five games, no hex editor needed",
+        "Save editors for six games, no hex editor needed",
+        "One-click FPS fix for RPCS3 games, with Undo",
         "Decrypts saves copied from a real PS3",
         "Big Picture for your controller, with an in-game overlay",
         "Trophies from RPCS3 and Vita3K, with the date you earned them",
@@ -44,7 +45,7 @@
           "text": "Keepsake hands the memory it isn't using back to Windows while it's minimized, and won't write a save while that save's emulator is running, so a game in progress can never overwrite an edit or be overwritten by one."
         }
       ],
-      "note": "Not affiliated with any emulator project, Nintendo, Sony Interactive Entertainment, Warner Bros. Games, Disney, TT Games or the LEGO Group.",
+      "note": "Not affiliated with any emulator project, Nintendo, Sony Interactive Entertainment, Rockstar Games, Warner Bros. Games, Disney, DC, TT Games or the LEGO Group.",
       "links": [
         {
           "label": "Download",
@@ -137,6 +138,12 @@
             "Studs, story, Red Hats, Minikits and True Pirate for all 20 levels, all 80 characters and 20 Extras"
           ],
           [
+            "LEGO Batman 2: DC Super Heroes",
+            "PlayStation 3 (RPCS3)",
+            "BLES01613, NPEB01032",
+            "Studs, story, Citizens in Peril, Super Hero and Minikits for all 15 levels, the LEGO Gotham City bonus level, all 105 characters and vehicles, the 10 DLC characters and 20 Red Brick Extras"
+          ],
+          [
             "The Legend of Zelda: Ocarina of Time",
             "Switch 2 (Lichii, Fritchii)",
             "0400486024DEC000",
@@ -158,7 +165,11 @@
         },
         {
           "q": "Which games can Keepsake edit?",
-          "a": "LEGO Batman: The Videogame, LEGO Indiana Jones: The Original Adventures and LEGO Pirates of the Caribbean on PS3, The Legend of Zelda: Ocarina of Time on Switch 2, and The Legend of Zelda: The Minish Cap on Game Boy Advance. Every other game still gets its saves listed, backed up and restored."
+          "a": "LEGO Batman: The Videogame, LEGO Batman 2: DC Super Heroes, LEGO Indiana Jones: The Original Adventures and LEGO Pirates of the Caribbean on PS3, The Legend of Zelda: Ocarina of Time on Switch 2, and The Legend of Zelda: The Minish Cap on Game Boy Advance. Every other game still gets its saves listed, backed up and restored."
+        },
+        {
+          "q": "What does Fix FPS do?",
+          "a": "For RPCS3 games, it writes faster settings into that game's own RPCS3 configuration, never your global one: the recompilers, the shader cache, and no accuracy or debug options that cost frames. God of War: Ascension and Grand Theft Auto IV get settings and patches made for them. Undo puts the configuration back exactly as it was."
         },
         {
           "q": "Does it work with saves from a real PS3?",
