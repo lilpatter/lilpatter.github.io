@@ -47,7 +47,11 @@ async function githubReleases(p) {
     if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
     const res = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=50`, { headers });
     if (!res.ok) return null;
-    const list = (await res.json())
+    const all = await res.json();
+    // The list can lag a new release by a while; /releases/latest has it straight away.
+    const latest = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, { headers }).then((r) => (r.ok ? r.json() : null), () => null);
+    if (latest?.tag_name && !all.some((r) => r.id === latest.id)) all.push(latest);
+    const list = all
       .filter((r) => !r.draft && !r.prerelease)
       .sort((a, b) => b.published_at.localeCompare(a.published_at));
     if (!list.length) return null;
