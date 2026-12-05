@@ -44,19 +44,19 @@
     </header>
 
     <section class="feature-banner wrap" aria-labelledby="feature-title">
-      <div class="banner" style="--accent:#fac51c;">
-        <img class="banner-blur" src="/assets/screens/keepsake/home.jpg" alt="" aria-hidden="true" decoding="async">
+      <div class="banner" style="--accent:#5653e4;">
+        <img class="banner-blur" src="/assets/screens/applock/lock.jpg" alt="" aria-hidden="true" decoding="async">
         <div class="banner-body">
-          <a class="banner-icon" href="/keepsake/" tabindex="-1" aria-hidden="true"><img class="app-icon" src="/assets/icons/keepsake.png" alt="" width="76" height="76"></a>
-          <h2 class="banner-title" id="feature-title"><a href="/keepsake/">Keepsake</a><span class="row-tag">New</span></h2>
-          <p class="banner-text">Your emulator games and saves, in one place.</p>
+          <a class="banner-icon" href="/applock/" tabindex="-1" aria-hidden="true"><img class="app-icon" src="/assets/icons/applock.png" alt="" width="76" height="76"></a>
+          <h2 class="banner-title" id="feature-title"><a href="/applock/">App Lock</a><span class="row-tag">New</span></h2>
+          <p class="banner-text">Lock the apps you choose behind Touch ID.</p>
           <div class="banner-actions">
-            <a class="btn btn-primary" href="https://github.com/lilpatter/keepsake/releases/download/v1.4.0/Keepsake_1.4.0_x64-setup.exe"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5a1 1 0 0 1 1 1v8.1l2.8-2.8a1 1 0 1 1 1.4 1.4l-4.5 4.5a1 1 0 0 1-1.4 0l-4.5-4.5a1 1 0 0 1 1.4-1.4L9 11.6V3.5a1 1 0 0 1 1-1ZM4 16a1 1 0 0 1 1-1h10a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1Z"/></svg>Download</a>
-            <a class="btn btn-plain" href="/keepsake/">Learn More</a>
+            <a class="btn btn-primary" href="https://github.com/lilpatter/applock/releases/download/v1.0.0/AppLock_1.0.0_universal.dmg"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5a1 1 0 0 1 1 1v8.1l2.8-2.8a1 1 0 1 1 1.4 1.4l-4.5 4.5a1 1 0 0 1-1.4 0l-4.5-4.5a1 1 0 0 1 1.4-1.4L9 11.6V3.5a1 1 0 0 1 1-1ZM4 16a1 1 0 0 1 1-1h10a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1Z"/></svg>Download</a>
+            <a class="btn btn-plain" href="/applock/">Learn More</a>
           </div>
-          <p class="banner-meta">Version 1.4.0<span aria-hidden="true">·</span>2.5 MB<span aria-hidden="true">·</span>Windows 10 and 11<span aria-hidden="true">·</span>Free</p>
+          <p class="banner-meta">Version 1.0.0<span aria-hidden="true">·</span>2.7 MB<span aria-hidden="true">·</span>macOS 14 or later<span aria-hidden="true">·</span>Free</p>
         </div>
-        <figure class="banner-window"><img src="/assets/screens/keepsake/home.jpg" alt="Home with LEGO Batman in the hero: Play, Edit Save, 88.9% complete, and Recently Saved games from RPCS3 and Lichii." width="1600" height="1000" decoding="async" fetchpriority="high"></figure>
+        <figure class="banner-window"><img src="/assets/screens/applock/lock.jpg" alt="Calendar&#39;s window covered by App Lock: Calendar Is Locked, with the Touch ID sensor glyph, Use Password… and Quit Calendar." width="1600" height="1000" decoding="async" fetchpriority="high"></figure>
       </div>
     </section>
 
@@ -66,6 +66,18 @@
         
       </div>
       <ul class="app-grid card-grid" id="app-list">
+        <li data-families="Windows">
+          <a class="app-card" href="/keepsake/" style="--accent:#fac51c;--x:100%;--y:0%;--z:1.2">
+            <span class="card-shot"><img src="/assets/screens/keepsake/home.jpg" alt="" decoding="async"></span>
+            <span class="card-body">
+              <img class="app-icon" src="/assets/icons/keepsake.png" alt="" width="44" height="44">
+              <span class="card-text">
+                <h3 class="card-name">Keepsake</h3>
+                <span class="card-tagline">Your emulator games and saves, in one place.</span>
+              </span>
+            </span>
+          </a>
+        </li>
         <li data-families="Windows">
           <a class="app-card" href="/hangar/" style="--accent:#2c90f3;--x:100%;--y:0%;--z:1.2">
             <span class="card-shot"><img src="/assets/screens/hangar/home.jpg" alt="" decoding="async"></span>
@@ -114,18 +126,6 @@
             </span>
           </a>
         </li>
-        <li data-families="Apple">
-          <a class="app-card" href="/applock/" style="--accent:#5653e4;--x:50%;--y:45%;--z:1.1">
-            <span class="card-shot"><img src="/assets/screens/applock/lock.jpg" alt="" decoding="async"></span>
-            <span class="card-body">
-              <img class="app-icon" src="/assets/icons/applock.png" alt="" width="44" height="44">
-              <span class="card-text">
-                <h3 class="card-name">App Lock</h3>
-                <span class="card-tagline">Lock the apps you choose behind Touch ID.</span>
-              </span>
-            </span>
-          </a>
-        </li>
       </ul>
     </section>
 
@@ -165,7 +165,7 @@
     </div>
     <ul class="palette-results" id="palette-results" role="listbox"></ul>
   </dialog>
-  <script type="application/json" id="apps-data">[{"id":"keepsake","name":"Keepsake","tagline":"Your emulator games and saves, in one place.","icon":"/assets/icons/keepsake.png","platforms":["Windows"],"href":"/keepsake/","links":[{"label":"Download","url":"https://github.com/lilpatter/keepsake/releases/latest","kind":"download"}]},{"id":"catalyst","name":"Catalyst","tagline":"One home for movies and series.","icon":"/assets/icons/catalyst.png","platforms":["iOS","iPadOS","macOS","tvOS"],"href":"https://catalystapp.pages.dev/","links":[{"label":"Visit website","url":"https://catalystapp.pages.dev/","kind":"website"}]},{"id":"hangar","name":"Hangar","tagline":"Every Steam account, one click away.","icon":"/assets/icons/hangar.png","platforms":["Windows"],"href":"/hangar/","links":[{"label":"Download","url":"https://github.com/lilpatter/hangar/releases/latest","kind":"download"}]},{"id":"verdant","name":"Verdant","tagline":"GeForce driver updates, without the NVIDIA App.","icon":"/assets/icons/verdant.png","platforms":["Windows"],"href":"/verdant/","links":[{"label":"Download","url":"https://github.com/lilpatter/verdant/releases/latest","kind":"download"}]},{"id":"prism","name":"Prism","tagline":"Colour profiles for every game, switched automatically.","icon":"/assets/icons/prism.png","platforms":["Windows"],"href":"/prism/","links":[{"label":"Download","url":"https://github.com/lilpatter/prism/releases/latest","kind":"download"}]},{"id":"parley","name":"Parley","tagline":"An unofficial, lightweight Discord client for Windows.","icon":"/assets/icons/parley.png","platforms":["Windows"],"href":"/parley/","links":[{"label":"Download","url":"https://github.com/lilpatter/parley/releases/latest","kind":"download"}]},{"id":"applock","name":"App Lock","tagline":"Lock the apps you choose behind Touch ID.","icon":"/assets/icons/applock.png","platforms":["macOS"],"href":"/applock/","links":[{"label":"Download","url":"https://github.com/lilpatter/applock/releases/latest","kind":"download"}]}]</script>
+  <script type="application/json" id="apps-data">[{"id":"applock","name":"App Lock","tagline":"Lock the apps you choose behind Touch ID.","icon":"/assets/icons/applock.png","platforms":["macOS"],"href":"/applock/","links":[{"label":"Download","url":"https://github.com/lilpatter/applock/releases/latest","kind":"download"}]},{"id":"keepsake","name":"Keepsake","tagline":"Your emulator games and saves, in one place.","icon":"/assets/icons/keepsake.png","platforms":["Windows"],"href":"/keepsake/","links":[{"label":"Download","url":"https://github.com/lilpatter/keepsake/releases/latest","kind":"download"}]},{"id":"catalyst","name":"Catalyst","tagline":"One home for movies and series.","icon":"/assets/icons/catalyst.png","platforms":["iOS","iPadOS","macOS","tvOS"],"href":"https://catalystapp.pages.dev/","links":[{"label":"Visit website","url":"https://catalystapp.pages.dev/","kind":"website"}]},{"id":"hangar","name":"Hangar","tagline":"Every Steam account, one click away.","icon":"/assets/icons/hangar.png","platforms":["Windows"],"href":"/hangar/","links":[{"label":"Download","url":"https://github.com/lilpatter/hangar/releases/latest","kind":"download"}]},{"id":"verdant","name":"Verdant","tagline":"GeForce driver updates, without the NVIDIA App.","icon":"/assets/icons/verdant.png","platforms":["Windows"],"href":"/verdant/","links":[{"label":"Download","url":"https://github.com/lilpatter/verdant/releases/latest","kind":"download"}]},{"id":"prism","name":"Prism","tagline":"Colour profiles for every game, switched automatically.","icon":"/assets/icons/prism.png","platforms":["Windows"],"href":"/prism/","links":[{"label":"Download","url":"https://github.com/lilpatter/prism/releases/latest","kind":"download"}]},{"id":"parley","name":"Parley","tagline":"An unofficial, lightweight Discord client for Windows.","icon":"/assets/icons/parley.png","platforms":["Windows"],"href":"/parley/","links":[{"label":"Download","url":"https://github.com/lilpatter/parley/releases/latest","kind":"download"}]}]</script>
   <footer class="footer">
     <div class="wrap footer-inner">
       <span>Copyright © 2026 PG. Independent software for Windows and Mac. All rights reserved. <a class="footer-link" href="/privacy/">Privacy &amp; Support</a></span>
