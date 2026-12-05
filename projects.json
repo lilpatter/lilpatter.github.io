@@ -709,6 +709,11 @@
     },
     {
       "id": "applock",
+      "cardCrop": {
+        "x": 50,
+        "y": 45,
+        "zoom": 1.1
+      },
       "name": "App Lock",
       "icon": "assets/icons/applock.png",
       "status": "available",
@@ -750,7 +755,18 @@
           "kind": "download"
         }
       ],
-      "screenshots": [],
+      "screenshots": [
+        {
+          "src": "assets/screens/applock/lock.jpg",
+          "device": "Mac",
+          "alt": "Calendar's window covered by App Lock: Calendar Is Locked, with the Touch ID sensor glyph, Use Password… and Quit Calendar."
+        },
+        {
+          "src": "assets/screens/applock/main.jpg",
+          "device": "Mac",
+          "alt": "App Lock's window: the App Lock switch above the protected apps, Calendar and Journal, each with its own switch."
+        }
+      ],
       "privacy": {
         "contacts": [],
         "local": [
