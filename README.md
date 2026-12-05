@@ -42,6 +42,9 @@ The pages are built from `projects.json` by `build.mjs`; don't edit `index.html`
 
 - `status`: `available`, `in-development` or `beta`.
 - `kind`: `website`, `download` or `source` picks the link's icon. The first link is the main button.
+- `platforms: ["macOS"]` makes a Mac app: the button says Download for Mac, a `.dmg` in the release is the download
+  and a `.zip` the alternative, and the Gatekeeper steps replace SmartScreen's. Add `"system": "macOS 14 or later"`
+  for the line under the button.
 - The app's accent colour comes from its icon: `build.mjs` picks the hue most of the icon's vivid pixels share
   and uses it for the Download button, the checkmarks and the glow on its GitHub profile tile (via `accents.json`).
   Change the icon and the colour follows. Add `"accent": "#rrggbb"` only to override it.

@@ -354,6 +354,9 @@ a.row:active { background: var(--cell-pressed); }
   width: calc(var(--z, 1) * 100%); height: calc(var(--z, 1) * 100%); max-width: none; object-fit: cover; object-position: top left;
   transition: transform 0.6s var(--ease);
 }
+/* An app without screenshots shows its icon, centred on a wash of its accent colour. */
+.card-shot img.app-icon { position: static; width: 96px; height: 96px; }
+.card-shot:has(> .app-icon) { background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--accent, var(--blue)) 35%, transparent), transparent 70%), var(--shot-bg); }
 .card-body { display: flex; align-items: flex-start; gap: 12px; padding: 14px 2px 0; }
 .card-body > .app-icon { flex: none; width: 44px; height: 44px; }
 .card-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding-top: 2px; }

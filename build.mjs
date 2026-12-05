@@ -56,7 +56,7 @@ async function githubReleases(p) {
       .sort((a, b) => b.published_at.localeCompare(a.published_at));
     if (!list.length) return null;
     const r = list[0];
-    const installer = r.assets.find((a) => /setup\.exe$/i.test(a.name)) || r.assets[0];
+    const installer = r.assets.find((a) => /(setup\.exe|\.dmg)$/i.test(a.name)) || r.assets[0];
     // Consecutive builds that shipped with the same notes are one entry: keep the newest.
     const history = [];
     for (const x of list) {
@@ -64,16 +64,16 @@ async function githubReleases(p) {
       if (!title || history.at(-1)?.title === title) continue;
       history.push({ ...parseTag(x.tag_name), title, date: x.published_at, url: x.html_url });
     }
-    const portable = r.assets.find((a) => a !== installer && /\.exe$/i.test(a.name));
+    const portable = r.assets.find((a) => a !== installer && /\.(exe|zip)$/i.test(a.name));
     return {
       ...parseTag(r.tag_name), date: r.published_at, size: installer?.size, history,
       // Straight to the file, so the Download button downloads instead of opening GitHub.
       installer: installer && { name: installer.name, url: installer.browser_download_url },
       portable: portable && { name: portable.name, url: portable.browser_download_url, size: portable.size },
       all: `https://github.com/${repo}/releases`, issues: `https://github.com/${repo}/issues`,
-      // Every .exe in the release with GitHub's SHA-256, the installer first, then the portable exe.
+      // Every .exe, .dmg and .zip in the release with GitHub's SHA-256, the installer first, then the portable one.
       hashes: r.assets
-        .filter((a) => /\.exe$/i.test(a.name) && a.digest)
+        .filter((a) => /\.(exe|dmg|zip)$/i.test(a.name) && a.digest)
         .sort((a, b) => (b === installer) - (a === installer))
         .map((a) => ({ name: a.name, sha256: a.digest.replace(/^sha256:/, ""), portable: a !== installer })),
     };
@@ -176,6 +176,11 @@ const PLATFORM_FAMILY = {
 };
 // Windows apps here borrow the Mac's look (sidebar, traffic-light buttons), so the site spells out where they run.
 const windowsOnly = (p) => families(p).join() === "Windows";
+// A Mac app: macOS is its only platform.
+const macOnly = (p) => p.platforms.join() === "macOS";
+// The system line under the Download button: "system" in projects.json, or Windows 10 and 11 for a Windows app.
+const systemLine = (p) => p.system || (windowsOnly(p) ? "Windows 10 and 11" : "");
+const computer = (p) => (macOnly(p) ? "Mac" : "PC");
 const STATUS_LABEL = { available: "Available", "in-development": "In Development", beta: "Beta" };
 
 // SF Symbols-style glyphs drawn on a 20×20 grid.
@@ -194,6 +199,8 @@ const GLYPH_TINT = { website: "var(--blue)", download: "var(--accent, var(--gree
 // True of every app on the site. Change these if that stops being so.
 const NO_TELEMETRY = `No analytics, telemetry or crash reports, and nothing is ever sent to ${PUBLISHER}.`;
 const UNSIGNED = "The downloads aren’t code-signed yet, so Windows SmartScreen may say “Windows protected your PC” and that the publisher is unknown. Choose More info, then Run anyway. To check a download is the real one, compare its SHA-256 hash with the ones shown here.";
+const UNSIGNED_MAC = "The app isn’t notarized by Apple yet, so the first time you open it macOS says it can’t check it. Choose Done, then open System Settings › Privacy & Security and click Open Anyway. To check a download is the real one, compare its SHA-256 hash with the ones shown here.";
+const unsigned = (p) => (macOnly(p) ? UNSIGNED_MAC : UNSIGNED);
 
 // Text colour for a button filled with the app's accent: whichever of white or near-black reads better.
 function labelOn(hex) {
@@ -279,7 +286,7 @@ ${body}
   <script type="application/json" id="apps-data">${appData}</script>
   <footer class="footer">
     <div class="wrap footer-inner">
-      <span>Copyright © ${new Date().getFullYear()} ${PUBLISHER}. Independent software for Windows. All rights reserved. <a class="footer-link" href="/privacy/">Privacy &amp; Support</a></span>
+      <span>Copyright © ${new Date().getFullYear()} ${PUBLISHER}. Independent software for Windows and Mac. All rights reserved. <a class="footer-link" href="/privacy/">Privacy &amp; Support</a></span>
       <span>Not affiliated with Apple, Valve, NVIDIA, Discord or the other companies named here.</span>
     </div>
   </footer>
@@ -386,9 +393,9 @@ function appFeature(p) {
   const release = releases[p.id];
   const accent = accents[p.id] ? `--accent:${esc(accents[p.id])};` : "";
   // The version leads the small print; a spotlight app gets the apps' small "New" tag beside its name.
-  const meta = [release && `Version ${release.version}`, release?.size && formatSize(release.size), windowsOnly(p) && "Windows 10 and 11", "Free"].filter(Boolean);
+  const meta = [release && `Version ${release.version}`, release?.size && formatSize(release.size), systemLine(p), "Free"].filter(Boolean);
   const href = downloadHref(p);
-  const alt = (p.screenshots || []).find((x) => x.src === shot)?.alt || `${p.name} on Windows`;
+  const alt = (p.screenshots || []).find((x) => x.src === shot)?.alt || `${p.name} on ${macOnly(p) ? "a Mac" : "Windows"}`;
   return `<section class="feature-banner wrap" aria-labelledby="feature-title">
       <div class="banner" style="${accent}">
         ${shot ? `<img class="banner-blur" src="${esc(asset(shot))}" alt="" aria-hidden="true" decoding="async">` : ""}
@@ -436,12 +443,13 @@ function homePage() {
         </div>`
       : "";
   const winCount = released.filter(windowsOnly).length;
+  const macCount = released.filter(macOnly).length;
   // The banner's app leads; the grid holds the rest, so no app is shown twice.
   const featured = released.find((p) => p.spotlight) || released[0];
   const rest = released.filter((p) => p !== featured);
   const body = `    <header class="page-head wrap">
       <h1 class="large-title" id="page-title" tabindex="-1">Apps</h1>
-      <p class="page-sub">${capital(countWord(winCount))} free Windows apps for games and emulators, from one developer. No accounts, no ads, no telemetry.</p>
+      <p class="page-sub">${capital(countWord(winCount))} free Windows apps for games and emulators${macCount ? `, and ${countWord(macCount)} for the Mac` : ""}, from one developer. No accounts, no ads, no telemetry.</p>
     </header>
 
     ${featured ? appFeature(featured) : ""}
@@ -477,10 +485,10 @@ ${upcoming.length ? `
       </div>
     </section>`;
   return layout({
-    title: `${PUBLISHER} — Lightweight Windows apps for gaming and emulation`,
+    title: `${PUBLISHER} — Lightweight Windows and Mac apps`,
     // What the apps do, not just their names: this is the line under the link in search results.
     description:
-      `Free, lightweight Windows apps by ${PUBLISHER}: Keepsake (emulator game manager and save editor), Hangar (Steam account switcher), Verdant (NVIDIA driver updates without the NVIDIA App), Prism (per-game colour profiles) and Parley (a light Discord client).`,
+      `Free, lightweight Windows apps by ${PUBLISHER}: Keepsake (emulator game manager and save editor), Hangar (Steam account switcher), Verdant (NVIDIA driver updates without the NVIDIA App), Prism (per-game colour profiles) and Parley (a light Discord client), and App Lock for the Mac (lock apps behind Touch ID).`,
     jsonld: {
       "@context": "https://schema.org",
       "@type": "Organization",
@@ -526,15 +534,15 @@ function trustSection(p, release) {
   }
   if (pv) {
     cards.push(`<div class="trust-card">
-            <h3 class="trust-title">What stays on your PC</h3>
+            <h3 class="trust-title">What stays on your ${computer(p)}</h3>
             ${bullets([...(pv.local || []), NO_TELEMETRY])}
           </div>`);
   }
   if (p.updates || release?.hashes?.length) {
     cards.push(`<div class="trust-card">
             <h3 class="trust-title">Downloads and updates</h3>
-            ${bullets([p.updates, UNSIGNED].filter(Boolean))}
-            ${(release?.hashes || []).map((h) => `<p class="hash"><span>SHA-256 of ${esc(h.name)}${h.portable ? " (portable, runs without installing)" : " (installer)"}</span><code>${esc(h.sha256)}</code></p>`).join("\n            ")}
+            ${bullets([p.updates, unsigned(p)].filter(Boolean))}
+            ${(release?.hashes || []).map((h) => `<p class="hash"><span>SHA-256 of ${esc(h.name)}${/\.dmg$/i.test(h.name) ? " (disk image)" : /\.zip$/i.test(h.name) ? " (zip)" : h.portable ? " (portable, runs without installing)" : " (installer)"}</span><code>${esc(h.sha256)}</code></p>`).join("\n            ")}
           </div>`);
   }
   if (p.requirements?.length) {
@@ -753,7 +761,7 @@ function appPage(p) {
   // themselves are in the Overview tab. An app with only phone screenshots goes without.
   const wide = shot && (p.screenshots || []).find((x) => x.src === shot && WIDE.includes(x.device));
   const download = primary
-    ? `<a class="btn btn-filled" href="${esc(primary.kind === "download" ? downloadHref(p) : primary.url)}">${primary.kind === "download" ? GLYPH_SVG.download : ""}${esc(windowsOnly(p) && primary.kind === "download" ? "Download for Windows" : primary.label)}</a>`
+    ? `<a class="btn btn-filled" href="${esc(primary.kind === "download" ? downloadHref(p) : primary.url)}">${primary.kind === "download" ? GLYPH_SVG.download : ""}${esc(primary.kind === "download" && windowsOnly(p) ? "Download for Windows" : primary.kind === "download" && macOnly(p) ? "Download for Mac" : primary.label)}</a>`
     : "";
 
   // The page in tabs, like the tabs in the apps, so it never turns into one long scroll. Each tab only
@@ -836,9 +844,9 @@ ${tour(p) || gallery(p)}${features ? `      <section class="app-section" aria-la
             ${download}
             ${p.status !== "available" ? `<span class="status" data-status="${esc(p.status)}">${esc(STATUS_LABEL[p.status] || p.status)}</span>` : ""}
           </div>
-          ${primary?.kind === "download" && release?.installer ? `<p class="banner-meta">${[`Version ${release.version}`, release.size && `${formatSize(release.size)}`, windowsOnly(p) && "Windows 10 and 11", "Free"].filter(Boolean).map(esc).join('<span aria-hidden="true">·</span>')}</p>
+          ${primary?.kind === "download" && release?.installer ? `<p class="banner-meta">${[`Version ${release.version}`, release.size && `${formatSize(release.size)}`, systemLine(p), "Free"].filter(Boolean).map(esc).join('<span aria-hidden="true">·</span>')}</p>
           <p class="download-links">${[
-            release.portable && `<a href="${esc(release.portable.url)}">Portable version</a>`,
+            release.portable && `<a href="${esc(release.portable.url)}">${/\.zip$/i.test(release.portable.name) ? "Zip archive" : "Portable version"}</a>`,
             history && `<a href="#history">Release history</a>`,
             p.privacy && `<a href="#privacy">Is it safe?</a>`,
           ].filter(Boolean).join('<span aria-hidden="true"> · </span>')}</p>` : ""}
@@ -880,7 +888,7 @@ ${others.length ? `
       description: p.metaDescription || p.description,
       url: `${SITE}/${p.id}/`,
       image: `${SITE}${asset(p.icon)}`,
-      operatingSystem: windowsOnly(p) ? "Windows 10, Windows 11" : p.platforms.join(", "),
+      operatingSystem: windowsOnly(p) ? "Windows 10, Windows 11" : p.system || p.platforms.join(", "),
       applicationCategory: "UtilitiesApplication",
       author: { "@type": "Organization", name: PUBLISHER, url: SITE, sameAs: [GITHUB] },
       ...(release && {
@@ -966,7 +974,7 @@ function privacyPage() {
         <ul class="list">
           ${rows}
         </ul>
-        <p class="group-note">Each app’s page lists exactly what it connects to and why, what stays on your PC, and what it needs to run.</p>
+        <p class="group-note">Each app’s page lists exactly what it connects to and why, what stays on your computer, and what it needs to run.</p>
       </section>
 
       <section class="app-section" id="security" aria-labelledby="security-title">
@@ -975,6 +983,8 @@ function privacyPage() {
           <p>Every app downloads from its own GitHub Releases page, and updates itself from there too, checking each download against its SHA-256 hash before installing.</p>
           <p>${esc(UNSIGNED)} In PowerShell, run this on the file you downloaded:</p>
           <pre class="code"><code>Get-FileHash .\\Keepsake_1.1.0_x64-setup.exe</code></pre>
+          <p>On a Mac, run this in Terminal instead:</p>
+          <pre class="code"><code>shasum -a 256 ~/Downloads/AppLock_1.0.0_universal.dmg</code></pre>
           <p>The hash it prints should match the one in the Privacy &amp; Security section of that app’s page, and the one GitHub shows next to the file.</p>
         </div>
       </section>

@@ -142,6 +142,8 @@ def app_image(p, accent):
     if p["status"] == "in-development":
         where = ", ".join(DEVICE.get(x_, x_) for x_ in p["platforms"])
         meta = f"In development · {where}"
+    elif p["platforms"] == ["macOS"]:
+        meta = f"Free for {p.get('system', 'Mac')}"
     else:
         meta = "Free for Windows 10 and 11"
     footer(d, x, 540, f"PG  ·  {meta}")
