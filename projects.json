@@ -1,16 +1,113 @@
 {
   "projects": [
     {
+      "id": "applock",
+      "cardCrop": {
+        "x": 50,
+        "y": 45,
+        "zoom": 1.1
+      },
+      "name": "App Lock",
+      "icon": "assets/icons/applock.png",
+      "status": "available",
+      "category": "Lock Apps with Touch ID on Mac",
+      "spotlight": {
+        "label": "New",
+        "title": "App Lock: Touch ID for any app on your Mac",
+        "text": "Put Messages, Photos or any other app behind Touch ID. A blurred cover follows its windows wherever they go, in and out of Stage Manager, and hides its menus and notifications until you unlock it. The first PG app for the Mac."
+      },
+      "tagline": "Lock the apps you choose behind Touch ID.",
+      "description": "Require Face ID from iPhone, on the Mac: the apps you choose stay covered until you unlock them with Touch ID or your password. Windows, menus and notifications included.",
+      "metaDescription": "Free app lock for Mac: keep Messages, Photos, Mail or any app covered until you unlock it with Touch ID or your password. Works with Stage Manager, full screen and every display.",
+      "platforms": [
+        "macOS"
+      ],
+      "system": "macOS 14 or later",
+      "stack": "Swift · SwiftUI",
+      "highlights": [
+        "Touch ID right on the lock screen, no dialog",
+        "Covers every window, on every display and in full screen",
+        "Follows windows in and out of Stage Manager",
+        "Hides the locked app's menus and, if you like, its notifications",
+        "Locks when you leave, after a few minutes, or when the Mac locks",
+        "Turning it off or quitting it asks for Touch ID too"
+      ],
+      "engineering": [
+        {
+          "title": "Covers, not hooks",
+          "text": "App Lock never touches the apps it locks. It places its own blurred window directly above each of theirs and keeps it there as they move, resize, go full screen or slide into the Stage Manager strip. That needs no Accessibility or Screen Recording permission; only the optional notification covers ask for Accessibility."
+        },
+        {
+          "title": "In step with Stage Manager",
+          "text": "macOS reports a moving window's position a frame or two late, so while a window is moving App Lock follows it at the display's refresh rate and reaches ahead along its path. On most frames it reads only the locked windows' positions, which costs macOS under a millisecond, instead of the whole window list, which can take ten times as long while windows animate."
+        },
+        {
+          "title": "Touch ID without a dialog",
+          "text": "The lock screen shows the system's own live Touch ID control, so a touch of the sensor unlocks the app where it is. The menu bar and Stage Manager never switch away to show a password prompt."
+        }
+      ],
+      "links": [
+        {
+          "label": "Download",
+          "url": "https://github.com/lilpatter/applock/releases/latest",
+          "kind": "download"
+        }
+      ],
+      "screenshots": [
+        {
+          "src": "assets/screens/applock/lock.jpg",
+          "device": "Mac",
+          "alt": "Calendar's window covered by App Lock: Calendar Is Locked, with the Touch ID sensor glyph, Use Password… and Quit Calendar."
+        },
+        {
+          "src": "assets/screens/applock/main.jpg",
+          "device": "Mac",
+          "alt": "App Lock's window: the App Lock switch above the protected apps, Calendar and Journal, each with its own switch."
+        }
+      ],
+      "privacy": {
+        "contacts": [],
+        "local": [
+          "The list of apps you lock and your settings",
+          "Unlocking goes through macOS's own Touch ID and password check. App Lock never sees your fingerprint or password",
+          "App Lock makes no network connections at all"
+        ]
+      },
+      "updates": "App Lock doesn't update itself yet. New versions appear on its GitHub Releases page and here; install one over the old copy in Applications.",
+      "requirements": [
+        "macOS 14 Sonoma or later, on Apple silicon or Intel",
+        "Touch ID is optional: without it, App Lock asks for your password",
+        "Accessibility access, only for the optional notification covers"
+      ],
+      "warning": {
+        "title": "A privacy screen, not a vault",
+        "text": "App Lock keeps what's on screen away from someone using your Mac. It doesn't encrypt anything, and someone with an administrator account can force it to quit. Dock thumbnails of minimized windows and Mission Control previews stay visible."
+      },
+      "faq": [
+        {
+          "q": "Does App Lock work with Stage Manager?",
+          "a": "Yes. Locked apps' thumbnails in the strip are covered, with the app's icon still showing beside them, and a window coming out of the strip is covered all the way."
+        },
+        {
+          "q": "Why does macOS say it can't check App Lock?",
+          "a": "App Lock isn't notarized by Apple yet. The first time you open it, choose Done, then open System Settings › Privacy & Security and click Open Anyway. You only do this once."
+        },
+        {
+          "q": "Can I lock Finder or System Settings?",
+          "a": "Yes, any app. Finder is only asked to unlock once one of its windows appears, so the desktop stays usable."
+        }
+      ],
+      "story": [
+        "iPhone can keep an app behind Face ID, so handing someone your phone doesn't hand them your messages. The Mac has nothing like it: any app that's open is open to whoever sits down.",
+        "App Lock brings Require Face ID to the Mac. Pick the apps, and they stay covered until you touch Touch ID, wherever their windows go."
+      ]
+    },
+    {
       "id": "keepsake",
       "name": "Keepsake",
       "icon": "assets/icons/keepsake.png",
       "status": "available",
       "category": "Emulator Game Manager & Save Editor for Windows",
-      "spotlight": {
-        "label": "New",
-        "title": "Keepsake 1.2.3: Fix FPS for RPCS3 games",
-        "text": "One button writes performance settings into a game's own RPCS3 configuration, with settings and patches made for God of War: Ascension and Grand Theft Auto IV, and Undo puts everything back. Plus a save editor for LEGO Batman 2: DC Super Heroes."
-      },
       "tagline": "Your emulator games and saves, in one place.",
       "description": "Keepsake is an emulator game manager and save editor for Windows. It brings the games and saves from ten emulators, including RPCS3, Lichii, Dolphin, Cemu and Vita3K, into one library with each game's artwork, starts any game in one click or from your controller in Big Picture, and edits the saves of six supported games in an editor built for each one. No hex editor, and a backup before every change.",
       "metaDescription": "Keepsake is a free emulator game manager and save editor for Windows. One library for RPCS3, Lichii, Fritchii, Dolphin, Cemu, Vita3K and more, save editors for LEGO Batman, LEGO Batman 2, LEGO Indiana Jones, LEGO Pirates and two Zelda games, a one-click FPS fix for RPCS3 games, and real PS3 save decryption.",
@@ -705,103 +802,6 @@
       "story": [
         "Discord's own app is built on Electron: a full copy of the Chromium browser, running in several processes even while it waits in the tray.",
         "Parley does the everyday parts of Discord (servers, DMs and voice calls) in a small native exe instead. It says plainly what it leaves out and what using an unofficial client risks, so you can decide whether it's for you."
-      ]
-    },
-    {
-      "id": "applock",
-      "cardCrop": {
-        "x": 50,
-        "y": 45,
-        "zoom": 1.1
-      },
-      "name": "App Lock",
-      "icon": "assets/icons/applock.png",
-      "status": "available",
-      "category": "Lock Apps with Touch ID on Mac",
-      "tagline": "Lock the apps you choose behind Touch ID.",
-      "description": "Require Face ID from iPhone, on the Mac: the apps you choose stay covered until you unlock them with Touch ID or your password. Windows, menus and notifications included.",
-      "metaDescription": "Free app lock for Mac: keep Messages, Photos, Mail or any app covered until you unlock it with Touch ID or your password. Works with Stage Manager, full screen and every display.",
-      "platforms": [
-        "macOS"
-      ],
-      "system": "macOS 14 or later",
-      "stack": "Swift · SwiftUI",
-      "highlights": [
-        "Touch ID right on the lock screen, no dialog",
-        "Covers every window, on every display and in full screen",
-        "Follows windows in and out of Stage Manager",
-        "Hides the locked app's menus and, if you like, its notifications",
-        "Locks when you leave, after a few minutes, or when the Mac locks",
-        "Turning it off or quitting it asks for Touch ID too"
-      ],
-      "engineering": [
-        {
-          "title": "Covers, not hooks",
-          "text": "App Lock never touches the apps it locks. It places its own blurred window directly above each of theirs and keeps it there as they move, resize, go full screen or slide into the Stage Manager strip. That needs no Accessibility or Screen Recording permission; only the optional notification covers ask for Accessibility."
-        },
-        {
-          "title": "In step with Stage Manager",
-          "text": "macOS reports a moving window's position a frame or two late, so while a window is moving App Lock follows it at the display's refresh rate and reaches ahead along its path. On most frames it reads only the locked windows' positions, which costs macOS under a millisecond, instead of the whole window list, which can take ten times as long while windows animate."
-        },
-        {
-          "title": "Touch ID without a dialog",
-          "text": "The lock screen shows the system's own live Touch ID control, so a touch of the sensor unlocks the app where it is. The menu bar and Stage Manager never switch away to show a password prompt."
-        }
-      ],
-      "links": [
-        {
-          "label": "Download",
-          "url": "https://github.com/lilpatter/applock/releases/latest",
-          "kind": "download"
-        }
-      ],
-      "screenshots": [
-        {
-          "src": "assets/screens/applock/lock.jpg",
-          "device": "Mac",
-          "alt": "Calendar's window covered by App Lock: Calendar Is Locked, with the Touch ID sensor glyph, Use Password… and Quit Calendar."
-        },
-        {
-          "src": "assets/screens/applock/main.jpg",
-          "device": "Mac",
-          "alt": "App Lock's window: the App Lock switch above the protected apps, Calendar and Journal, each with its own switch."
-        }
-      ],
-      "privacy": {
-        "contacts": [],
-        "local": [
-          "The list of apps you lock and your settings",
-          "Unlocking goes through macOS's own Touch ID and password check. App Lock never sees your fingerprint or password",
-          "App Lock makes no network connections at all"
-        ]
-      },
-      "updates": "App Lock doesn't update itself yet. New versions appear on its GitHub Releases page and here; install one over the old copy in Applications.",
-      "requirements": [
-        "macOS 14 Sonoma or later, on Apple silicon or Intel",
-        "Touch ID is optional: without it, App Lock asks for your password",
-        "Accessibility access, only for the optional notification covers"
-      ],
-      "warning": {
-        "title": "A privacy screen, not a vault",
-        "text": "App Lock keeps what's on screen away from someone using your Mac. It doesn't encrypt anything, and someone with an administrator account can force it to quit. Dock thumbnails of minimized windows and Mission Control previews stay visible."
-      },
-      "faq": [
-        {
-          "q": "Does App Lock work with Stage Manager?",
-          "a": "Yes. Locked apps' thumbnails in the strip are covered, with the app's icon still showing beside them, and a window coming out of the strip is covered all the way."
-        },
-        {
-          "q": "Why does macOS say it can't check App Lock?",
-          "a": "App Lock isn't notarized by Apple yet. The first time you open it, choose Done, then open System Settings › Privacy & Security and click Open Anyway. You only do this once."
-        },
-        {
-          "q": "Can I lock Finder or System Settings?",
-          "a": "Yes, any app. Finder is only asked to unlock once one of its windows appears, so the desktop stays usable."
-        }
-      ],
-      "story": [
-        "iPhone can keep an app behind Face ID, so handing someone your phone doesn't hand them your messages. The Mac has nothing like it: any app that's open is open to whoever sits down.",
-        "App Lock brings Require Face ID to the Mac. Pick the apps, and they stay covered until you touch Touch ID, wherever their windows go."
       ]
     }
   ]
