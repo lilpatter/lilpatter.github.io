@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>App Lock — Lock Apps with Touch ID on Mac</title>
+  <meta name="description" content="Free app lock for Mac: keep Messages, Photos, Mail or any app covered until you unlock it with Touch ID or your password. Works with Stage Manager, full screen and every display.">
+  <link rel="canonical" href="https://lilpatter.github.io/applock/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PG">
+  <meta property="og:title" content="App Lock — Lock Apps with Touch ID on Mac">
+  <meta property="og:description" content="Free app lock for Mac: keep Messages, Photos, Mail or any app covered until you unlock it with Touch ID or your password. Works with Stage Manager, full screen and every display.">
+  <meta property="og:image" content="https://lilpatter.github.io/assets/og/applock.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="App Lock — Lock Apps with Touch ID on Mac">
+  <meta property="og:url" content="https://lilpatter.github.io/applock/">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"App Lock","alternateName":"Lock Apps with Touch ID on Mac","description":"Free app lock for Mac: keep Messages, Photos, Mail or any app covered until you unlock it with Touch ID or your password. Works with Stage Manager, full screen and every display.","url":"https://lilpatter.github.io/applock/","image":"https://lilpatter.github.io/assets/icons/applock.png","operatingSystem":"macOS 14 or later","applicationCategory":"UtilitiesApplication","author":{"@type":"Organization","name":"PG","url":"https://lilpatter.github.io","sameAs":["https://github.com/lilpatter"]},"softwareVersion":"1.0.0","dateModified":"2026-12-05T16:41:11Z","downloadUrl":"https://github.com/lilpatter/applock/releases/download/v1.0.0/AppLock_1.0.0_universal.dmg","fileSize":"2.7 MB","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does App Lock work with Stage Manager?","acceptedAnswer":{"@type":"Answer","text":"Yes. Locked apps' thumbnails in the strip are covered, with the app's icon still showing beside them, and a window coming out of the strip is covered all the way."}},{"@type":"Question","name":"Why does macOS say it can't check App Lock?","acceptedAnswer":{"@type":"Answer","text":"App Lock isn't notarized by Apple yet. The first time you open it, choose Done, then open System Settings › Privacy & Security and click Open Anyway. You only do this once."}},{"@type":"Question","name":"Can I lock Finder or System Settings?","acceptedAnswer":{"@type":"Answer","text":"Yes, any app. Finder is only asked to unlock once one of its windows appears, so the desktop stays usable."}}]}]}</script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/assets/icons/applock.png">
+  <link rel="apple-touch-icon" href="/assets/icons/applock.png">
+  <link rel="stylesheet" href="/styles.css?v=29580fb902">
+  <script src="/app.js?v=86ad6f5690" defer></script>
+</head>
+<body>
+  <header class="bar" id="bar">
+    <div class="wrap bar-inner">
+      <a class="circle glass" href="/" aria-label="Back to Apps"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8"/></svg></a>
+      <span class="bar-title glass" aria-hidden="true">
+        <img class="app-icon" src="/assets/icons/applock.png" alt="" width="32" height="32">App Lock
+      </span>
+      <nav class="bar-links glass" aria-label="Sections">
+        <a href="https://github.com/lilpatter/applock/issues">Support</a>
+        <a href="https://github.com/lilpatter/applock"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <div class="wash" aria-hidden="true"><i></i><i></i><i></i></div>
+    <article class="wrap app-page" aria-labelledby="app-title" style="--accent:#5653e4; --on-accent:#fff">
+      <header class="app-hero">
+        
+        <div class="banner-body">
+          <div class="tilt" data-tilt>
+            <div class="tilt-inner">
+              <img class="app-icon" src="/assets/icons/applock.png" alt="App Lock app icon" width="96" height="96">
+              <span class="glare" aria-hidden="true"></span>
+            </div>
+          </div>
+          <h1 class="app-name" id="app-title" tabindex="-1">App Lock</h1>
+          <p class="banner-text">Lock the apps you choose behind Touch ID.</p>
+          <div class="banner-actions">
+            <a class="btn btn-filled" href="https://github.com/lilpatter/applock/releases/download/v1.0.0/AppLock_1.0.0_universal.dmg"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5a1 1 0 0 1 1 1v8.1l2.8-2.8a1 1 0 1 1 1.4 1.4l-4.5 4.5a1 1 0 0 1-1.4 0l-4.5-4.5a1 1 0 0 1 1.4-1.4L9 11.6V3.5a1 1 0 0 1 1-1ZM4 16a1 1 0 0 1 1-1h10a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1Z"/></svg>Download for Mac</a>
+            
+          </div>
+          <p class="banner-meta">Version 1.0.0<span aria-hidden="true">·</span>2.7 MB<span aria-hidden="true">·</span>macOS 14 or later<span aria-hidden="true">·</span>Free</p>
+          <p class="download-links"><a href="https://github.com/lilpatter/applock/releases/download/v1.0.0/AppLock_1.0.0_universal.zip">Zip archive</a><span aria-hidden="true"> · </span><a href="#history">Release history</a><span aria-hidden="true"> · </span><a href="#privacy">Is it safe?</a></p>
+          <details class="caveat">
+            <summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.6 3.3a1.6 1.6 0 0 1 2.8 0l6.3 11.2a1.6 1.6 0 0 1-1.4 2.4H3.7a1.6 1.6 0 0 1-1.4-2.4Zm1.4 3.9a.9.9 0 0 0-.9.9v3.6a.9.9 0 1 0 1.8 0V8.1a.9.9 0 0 0-.9-.9Zm0 6.4a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></svg><span>A privacy screen, not a vault</span><svg class="chevron" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></summary>
+            <p>App Lock keeps what&#39;s on screen away from someone using your Mac. It doesn&#39;t encrypt anything, and someone with an administrator account can force it to quit. Dock thumbnails of minimized windows and Mission Control previews stay visible.</p>
+            
+          </details>
+        </div>
+      </header>
+
+      <div class="app-tabs" role="tablist" aria-label="App Lock" hidden>
+        <button type="button" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Overview</button>
+        <button type="button" role="tab" id="tab-details" aria-controls="panel-details" aria-selected="false" tabindex="-1">Details</button>
+        <button type="button" role="tab" id="tab-privacy" aria-controls="panel-privacy" aria-selected="false" tabindex="-1">Privacy</button>
+        <button type="button" role="tab" id="tab-releases" aria-controls="panel-releases" aria-selected="false" tabindex="-1">Releases</button>
+        <button type="button" role="tab" id="tab-faq" aria-controls="panel-faq" aria-selected="false" tabindex="-1">Questions</button>
+      </div>
+      <div class="tab-panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+      <section class="app-section" aria-labelledby="about-title">
+        <h2 class="title-2" id="about-title">About</h2>
+        <p class="app-desc">Require Face ID from iPhone, on the Mac: the apps you choose stay covered until you unlock them with Touch ID or your password. Windows, menus and notifications included.</p>
+        <p class="app-desc app-story">iPhone can keep an app behind Face ID, so handing someone your phone doesn&#39;t hand them your messages. The Mac has nothing like it: any app that&#39;s open is open to whoever sits down.</p>
+        <p class="app-desc app-story">App Lock brings Require Face ID to the Mac. Pick the apps, and they stay covered until you touch Touch ID, wherever their windows go.</p>
+      </section>
+      <section class="app-section" aria-labelledby="features-title">
+        <h2 class="title-2" id="features-title">Features</h2>
+        <ul class="feature-grid">
+          <li class="feature">
+            <svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16Zm3.4 5.3a.9.9 0 0 0-1.3.1L9.2 11 7.8 9.6a.9.9 0 1 0-1.3 1.3l2.1 2.1a.9.9 0 0 0 1.3-.1l3.6-4.4a.9.9 0 0 0-.1-1.2Z"/></svg>
+            <span>Touch ID right on the lock screen, no dialog</span>
+          </li>
+          <li class="feature">
+            <svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16Zm3.4 5.3a.9.9 0 0 0-1.3.1L9.2 11 7.8 9.6a.9.9 0 1 0-1.3 1.3l2.1 2.1a.9.9 0 0 0 1.3-.1l3.6-4.4a.9.9 0 0 0-.1-1.2Z"/></svg>
+            <span>Covers every window, on every display and in full screen</span>
+          </li>
+          <li class="feature">
+            <svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16Zm3.4 5.3a.9.9 0 0 0-1.3.1L9.2 11 7.8 9.6a.9.9 0 1 0-1.3 1.3l2.1 2.1a.9.9 0 0 0 1.3-.1l3.6-4.4a.9.9 0 0 0-.1-1.2Z"/></svg>
+            <span>Follows windows in and out of Stage Manager</span>
+          </li>
+          <li class="feature">
+            <svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16Zm3.4 5.3a.9.9 0 0 0-1.3.1L9.2 11 7.8 9.6a.9.9 0 1 0-1.3 1.3l2.1 2.1a.9.9 0 0 0 1.3-.1l3.6-4.4a.9.9 0 0 0-.1-1.2Z"/></svg>
+            <span>Hides the locked app&#39;s menus and, if you like, its notifications</span>
+          </li>
+          <li class="feature">
+            <svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16Zm3.4 5.3a.9.9 0 0 0-1.3.1L9.2 11 7.8 9.6a.9.9 0 1 0-1.3 1.3l2.1 2.1a.9.9 0 0 0 1.3-.1l3.6-4.4a.9.9 0 0 0-.1-1.2Z"/></svg>
+            <span>Locks when you leave, after a few minutes, or when the Mac locks</span>
+          </li>
+          <li class="feature">
+            <svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16Zm3.4 5.3a.9.9 0 0 0-1.3.1L9.2 11 7.8 9.6a.9.9 0 1 0-1.3 1.3l2.1 2.1a.9.9 0 0 0 1.3-.1l3.6-4.4a.9.9 0 0 0-.1-1.2Z"/></svg>
+            <span>Turning it off or quitting it asks for Touch ID too</span>
+          </li>
+        </ul>
+      </section>
+      </div>
+      <div class="tab-panel" id="panel-details" role="tabpanel" aria-labelledby="tab-details">
+      <section class="app-section" aria-labelledby="engineering-title">
+        <h2 class="title-2" id="engineering-title">Under the Hood</h2>
+        <ul class="feature-grid engineering">
+          <li class="feature">
+            <span><strong class="feature-title">Covers, not hooks</strong>App Lock never touches the apps it locks. It places its own blurred window directly above each of theirs and keeps it there as they move, resize, go full screen or slide into the Stage Manager strip. That needs no Accessibility or Screen Recording permission; only the optional notification covers ask for Accessibility.</span>
+          </li>
+          <li class="feature">
+            <span><strong class="feature-title">In step with Stage Manager</strong>macOS reports a moving window&#39;s position a frame or two late, so while a window is moving App Lock follows it at the display&#39;s refresh rate and reaches ahead along its path. On most frames it reads only the locked windows&#39; positions, which costs macOS under a millisecond, instead of the whole window list, which can take ten times as long while windows animate.</span>
+          </li>
+          <li class="feature">
+            <span><strong class="feature-title">Touch ID without a dialog</strong>The lock screen shows the system&#39;s own live Touch ID control, so a touch of the sensor unlocks the app where it is. The menu bar and Stage Manager never switch away to show a password prompt.</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="app-section" aria-labelledby="info-title">
+        <h2 class="title-2" id="info-title">Information</h2>
+        <div class="info-columns">
+          <div class="list">
+          <div class="row info-row"><span class="row-body">Developer</span><span class="row-detail">PG</span></div>
+          <div class="row info-row"><span class="row-body">Updated</span><span class="row-detail">Dec 5, 2026</span></div>
+          <div class="row info-row"><span class="row-body">Built With</span><span class="row-detail">Swift · SwiftUI</span></div>
+          <div class="row info-row"><span class="row-body">Source</span><span class="row-detail">Closed source</span></div>
+          </div>
+          <div>
+            <div class="list">
+            <a class="row has-glyph" href="https://github.com/lilpatter/applock/releases/latest">
+            <span class="glyph" style="--tint:var(--accent, var(--green))"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5a1 1 0 0 1 1 1v8.1l2.8-2.8a1 1 0 1 1 1.4 1.4l-4.5 4.5a1 1 0 0 1-1.4 0l-4.5-4.5a1 1 0 0 1 1.4-1.4L9 11.6V3.5a1 1 0 0 1 1-1ZM4 16a1 1 0 0 1 1-1h10a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1Z"/></svg></span>
+            <span class="row-body row-title">Download</span>
+            <span class="row-detail">GitHub Releases</span>
+            <svg class="chevron" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg>
+          </a>
+          <a class="row has-glyph" href="https://github.com/lilpatter/applock/issues">
+            <span class="glyph" style="--tint:var(--orange)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16Zm0 10.9a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm0-7.4c-1.7 0-3 1.1-3.2 2.6a.9.9 0 0 0 1.8.3c.1-.6.7-1.1 1.4-1.1.8 0 1.4.5 1.4 1.2 0 .5-.3.8-.9 1.2-.8.5-1.4 1.1-1.4 2.1a.9.9 0 0 0 1.8 0c0-.3.2-.5.7-.8.8-.5 1.6-1.2 1.6-2.5 0-1.7-1.4-3-3.2-3Z"/></svg></span>
+            <span class="row-body row-title">Report a Problem</span>
+            <span class="row-detail">GitHub Issues</span>
+            <svg class="chevron" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg>
+          </a>
+            </div>
+            
+          </div>
+        </div>
+      </section>
+      </div>
+      <div class="tab-panel" id="panel-privacy" role="tabpanel" aria-labelledby="tab-privacy">
+      <section class="app-section" id="privacy" aria-labelledby="privacy-title">
+        <h2 class="title-2" id="privacy-title">Privacy &amp; Security</h2>
+        <div class="trust-grid">
+          <div class="trust-card">
+            <h3 class="trust-title">What stays on your Mac</h3>
+            <ul class="trust-list"><li>The list of apps you lock and your settings</li><li>Unlocking goes through macOS&#39;s own Touch ID and password check. App Lock never sees your fingerprint or password</li><li>App Lock makes no network connections at all</li><li>No analytics, telemetry or crash reports, and nothing is ever sent to PG.</li></ul>
+          </div>
+          <div class="trust-card">
+            <h3 class="trust-title">Downloads and updates</h3>
+            <ul class="trust-list"><li>App Lock doesn&#39;t update itself yet. New versions appear on its GitHub Releases page and here; install one over the old copy in Applications.</li><li>The app isn’t notarized by Apple yet, so the first time you open it macOS says it can’t check it. Choose Done, then open System Settings › Privacy &amp; Security and click Open Anyway. To check a download is the real one, compare its SHA-256 hash with the ones shown here.</li></ul>
+            <p class="hash"><span>SHA-256 of AppLock_1.0.0_universal.dmg (disk image)</span><code>709430adc15ed0ea016601c2f8c021d51a0f745399ab9f21bbb79ddf5c72f328</code></p>
+            <p class="hash"><span>SHA-256 of AppLock_1.0.0_universal.zip (zip)</span><code>ab679619babf54a0a6d50f4f0584ac252ae00df20ad8c4d1fffe7b712a0337c8</code></p>
+          </div>
+          <div class="trust-card">
+            <h3 class="trust-title">Requirements</h3>
+            <ul class="trust-list"><li>macOS 14 Sonoma or later, on Apple silicon or Intel</li><li>Touch ID is optional: without it, App Lock asks for your password</li><li>Accessibility access, only for the optional notification covers</li></ul>
+          </div>
+        </div>
+      </section>
+      </div>
+      <div class="tab-panel" id="panel-releases" role="tabpanel" aria-labelledby="tab-releases">
+      <section class="app-section" id="history" aria-labelledby="history-title">
+        <div class="section-head">
+          <h2 class="title-2" id="history-title">Release History</h2>
+          <a class="btn btn-plain" href="https://github.com/lilpatter/applock/releases">All Releases</a>
+        </div>
+        <ol class="list release-list">
+          <li><a class="row" href="https://github.com/lilpatter/applock/releases/tag/v1.0.0">
+            <span class="row-body">
+              <span class="row-title release-title">The first release: lock the apps you choose behind Touch ID</span>
+              <span class="row-sub">1.0.0 · Dec 5, 2026</span>
+            </span>
+            <svg class="chevron" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg>
+          </a></li>
+        </ol>
+      </section>
+      </div>
+      <div class="tab-panel" id="panel-faq" role="tabpanel" aria-labelledby="tab-faq">
+      <section class="app-section" id="faq" aria-labelledby="faq-title">
+        <h2 class="title-2" id="faq-title">Questions and Answers</h2>
+        <div class="list faq-list">
+          <details class="faq">
+            <summary>Does App Lock work with Stage Manager?<svg class="chevron" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></summary>
+            <p>Yes. Locked apps&#39; thumbnails in the strip are covered, with the app&#39;s icon still showing beside them, and a window coming out of the strip is covered all the way.</p>
+          </details>
+          <details class="faq">
+            <summary>Why does macOS say it can&#39;t check App Lock?<svg class="chevron" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></summary>
+            <p>App Lock isn&#39;t notarized by Apple yet. The first time you open it, choose Done, then open System Settings › Privacy &amp; Security and click Open Anyway. You only do this once.</p>
+          </details>
+          <details class="faq">
+            <summary>Can I lock Finder or System Settings?<svg class="chevron" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></summary>
+            <p>Yes, any app. Finder is only asked to unlock once one of its windows appears, so the desktop stays usable.</p>
+          </details>
+        </div>
+      </section>
+      </div>
+    </article>
+
+    <section class="section wrap" aria-labelledby="more-title">
+      <div class="section-head">
+        <h2 class="title-2" id="more-title">More Apps</h2>
+        <a class="btn btn-plain" href="/">See All</a>
+      </div>
+      <ul class="app-grid">
+        <li data-families="Windows">
+          <a class="app-tile" href="/keepsake/">
+            <img class="app-icon" src="/assets/icons/keepsake.png" alt="" width="112" height="112">
+            <h3 class="tile-name">Keepsake</h3>
+            <span class="tile-tagline">Your emulator games and saves, in one place.</span>
+          </a>
+        </li>
+        <li data-families="Apple">
+          <a class="app-tile" href="https://catalystapp.pages.dev/">
+            <img class="app-icon" src="/assets/icons/catalyst.png" alt="" width="112" height="112">
+            <h3 class="tile-name">Catalyst</h3>
+            <span class="tile-tagline">One home for movies and series.</span><span class="tile-badge">In Development</span>
+          </a>
+        </li>
+        <li data-families="Windows">
+          <a class="app-tile" href="/hangar/">
+            <img class="app-icon" src="/assets/icons/hangar.png" alt="" width="112" height="112">
+            <h3 class="tile-name">Hangar</h3>
+            <span class="tile-tagline">Every Steam account, one click away.</span>
+          </a>
+        </li>
+        <li data-families="Windows">
+          <a class="app-tile" href="/verdant/">
+            <img class="app-icon" src="/assets/icons/verdant.png" alt="" width="112" height="112">
+            <h3 class="tile-name">Verdant</h3>
+            <span class="tile-tagline">GeForce driver updates, without the NVIDIA App.</span>
+          </a>
+        </li>
+        <li data-families="Windows">
+          <a class="app-tile" href="/prism/">
+            <img class="app-icon" src="/assets/icons/prism.png" alt="" width="112" height="112">
+            <h3 class="tile-name">Prism</h3>
+            <span class="tile-tagline">Colour profiles for every game, switched automatically.</span>
+          </a>
+        </li>
+        <li data-families="Windows">
+          <a class="app-tile" href="/parley/">
+            <img class="app-icon" src="/assets/icons/parley.png" alt="" width="112" height="112">
+            <h3 class="tile-name">Parley</h3>
+            <span class="tile-tagline">An unofficial, lightweight Discord client for Windows.</span><span class="tile-badge is-warn">Unofficial client</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+  <dialog class="palette" id="palette" aria-label="Search">
+    <div class="palette-field">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.5 3a5.5 5.5 0 0 1 4.4 8.8l3.6 3.7a.9.9 0 0 1-1.3 1.3l-3.7-3.6A5.5 5.5 0 1 1 8.5 3Zm0 1.8a3.7 3.7 0 1 0 0 7.4 3.7 3.7 0 0 0 0-7.4Z"/></svg>
+      <input id="palette-input" type="search" placeholder="Search apps and actions" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="palette-results">
+      <kbd>esc</kbd>
+    </div>
+    <ul class="palette-results" id="palette-results" role="listbox"></ul>
+  </dialog>
+  <script type="application/json" id="apps-data">[{"id":"keepsake","name":"Keepsake","tagline":"Your emulator games and saves, in one place.","icon":"/assets/icons/keepsake.png","platforms":["Windows"],"href":"/keepsake/","links":[{"label":"Download","url":"https://github.com/lilpatter/keepsake/releases/latest","kind":"download"}]},{"id":"catalyst","name":"Catalyst","tagline":"One home for movies and series.","icon":"/assets/icons/catalyst.png","platforms":["iOS","iPadOS","macOS","tvOS"],"href":"https://catalystapp.pages.dev/","links":[{"label":"Visit website","url":"https://catalystapp.pages.dev/","kind":"website"}]},{"id":"hangar","name":"Hangar","tagline":"Every Steam account, one click away.","icon":"/assets/icons/hangar.png","platforms":["Windows"],"href":"/hangar/","links":[{"label":"Download","url":"https://github.com/lilpatter/hangar/releases/latest","kind":"download"}]},{"id":"verdant","name":"Verdant","tagline":"GeForce driver updates, without the NVIDIA App.","icon":"/assets/icons/verdant.png","platforms":["Windows"],"href":"/verdant/","links":[{"label":"Download","url":"https://github.com/lilpatter/verdant/releases/latest","kind":"download"}]},{"id":"prism","name":"Prism","tagline":"Colour profiles for every game, switched automatically.","icon":"/assets/icons/prism.png","platforms":["Windows"],"href":"/prism/","links":[{"label":"Download","url":"https://github.com/lilpatter/prism/releases/latest","kind":"download"}]},{"id":"parley","name":"Parley","tagline":"An unofficial, lightweight Discord client for Windows.","icon":"/assets/icons/parley.png","platforms":["Windows"],"href":"/parley/","links":[{"label":"Download","url":"https://github.com/lilpatter/parley/releases/latest","kind":"download"}]},{"id":"applock","name":"App Lock","tagline":"Lock the apps you choose behind Touch ID.","icon":"/assets/icons/applock.png","platforms":["macOS"],"href":"/applock/","links":[{"label":"Download","url":"https://github.com/lilpatter/applock/releases/latest","kind":"download"}]}]</script>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Copyright © 2026 PG. Independent software for Windows and Mac. All rights reserved. <a class="footer-link" href="/privacy/">Privacy &amp; Support</a></span>
+      <span>Not affiliated with Apple, Valve, NVIDIA, Discord or the other companies named here.</span>
+    </div>
+  </footer>
+</body>
+</html>
