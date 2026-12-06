@@ -28,14 +28,16 @@
         "Touch ID right on the lock screen, no dialog",
         "Covers every window, on every display and in full screen",
         "Follows windows in and out of Stage Manager",
-        "Hides the locked app's menus and, if you like, its notifications",
+        "Hides the locked app's menus behind a cover that blends into the wallpaper",
+        "Blurs its notifications too, if you like",
         "Locks when you leave, after a few minutes, or when the Mac locks",
-        "Turning it off or quitting it asks for Touch ID too"
+        "Turning it off or quitting it asks for Touch ID too",
+        "Updates itself, checked against its SHA-256 hash"
       ],
       "engineering": [
         {
           "title": "Covers, not hooks",
-          "text": "App Lock never touches the apps it locks. It places its own blurred window directly above each of theirs and keeps it there as they move, resize, go full screen or slide into the Stage Manager strip. That needs no Accessibility or Screen Recording permission; only the optional notification covers ask for Accessibility."
+          "text": "App Lock never touches the apps it locks. It places its own blurred window directly above each of theirs and keeps it there as they move, resize, go full screen or slide into the Stage Manager strip. That needs no Accessibility or Screen Recording permission; only the optional notification covers, and closing a locked app's menus if someone opens them, use Accessibility."
         },
         {
           "title": "In step with Stage Manager",
@@ -73,7 +75,7 @@
           "App Lock makes no network connections at all"
         ]
       },
-      "updates": "App Lock doesn't update itself yet. New versions appear on its GitHub Releases page and here; install one over the old copy in Applications.",
+      "updates": "Updates itself from its GitHub Releases page and checks each download against its SHA-256 hash before installing, once your Mac has been idle for a few minutes. You can turn this off under Settings › Updates. Coming from 1.0, install 1.1 over it once.",
       "requirements": [
         "macOS 14 Sonoma or later, on Apple silicon or Intel",
         "Touch ID is optional: without it, App Lock asks for your password",
