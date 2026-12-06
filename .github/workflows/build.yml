@@ -11,10 +11,11 @@ on:
       - styles.css
       - app.js
       - assets/icons/**
-  # Refresh version, date, size and release history from the apps' GitHub releases every hour,
-  # so a new release shows up within the hour. A run that finds nothing new commits nothing.
+  # Refresh version, date, size and release history from the apps' GitHub releases once a day,
+  # before the profile card's daily update at 06:00 UTC reads them. A run that finds nothing
+  # new commits nothing.
   schedule:
-    - cron: "17 * * * *"
+    - cron: "17 5 * * *"
   workflow_dispatch:
 
 permissions:
