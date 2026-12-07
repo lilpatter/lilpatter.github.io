@@ -1,7 +1,12 @@
 {
   "about": "The games Keepsake has a save editor for. Each full release copies this file to lilpatter/keepsake, where it updates the README's list, and the website (lilpatter.github.io/keepsake) builds its Supported Save Editors table from it. Add a game here when its editor ships.",
   "intro": "Every game in your library gets its saves listed, backed up and restored. These games can also have their saves edited:",
-  "columns": ["Game", "Platform", "Editions", "What you can edit"],
+  "columns": [
+    "Game",
+    "Platform",
+    "Editions",
+    "What you can edit"
+  ],
   "editors": [
     {
       "game": "Grand Theft Auto VI",
@@ -13,7 +18,7 @@
       "game": "LEGO Batman: Legacy of the Dark Knight",
       "platform": "PlayStation 5 (your own console)",
       "editions": "PPSA16833",
-      "edits": "Studs, Wayne Tech chips, skills and Batcave props, every open-world collectible by district on a map of Gotham, each story mission's collectibles and the Batcave challenges, downloaded from your PS5 and sent back to it"
+      "edits": "Studs, Wayne Tech chips, skills and Batcave props, every open-world collectible by district on a map of Gotham, each story mission's collectibles, the Batcave challenges, and Mayhem Mode's runs, money and shops, downloaded from your PS5 and sent back to it"
     },
     {
       "game": "LEGO Batman: The Videogame",
