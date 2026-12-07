@@ -111,22 +111,26 @@
       "status": "available",
       "category": "Emulator Game Manager & Save Editor for Windows",
       "tagline": "Your emulator games and saves, in one place.",
-      "description": "Keepsake is an emulator game manager and save editor for Windows. It brings the games and saves from ten emulators, including RPCS3, Lichii, Dolphin, Cemu and Vita3K, into one library with each game's artwork, starts any game in one click or from your controller in Big Picture, and edits the saves of six supported games in an editor built for each one. No hex editor, and a backup before every change.",
-      "metaDescription": "Keepsake is a free emulator game manager and save editor for Windows. One library for RPCS3, Lichii, Fritchii, Dolphin, Cemu, Vita3K and more, save editors for LEGO Batman, LEGO Batman 2, LEGO Indiana Jones, LEGO Pirates and two Zelda games, a one-click FPS fix for RPCS3 games, and real PS3 save decryption.",
+      "description": "Keepsake is an emulator game manager and save editor for Windows. It brings the games and saves from ten emulators, including RPCS3, Lichii, Dolphin, Cemu and Vita3K, into one library with each game's artwork, starts any game in one click or from your controller in Big Picture, and edits the saves of {tableCount} supported games in an editor built for each one, including PS5 saves it downloads from your own console and sends back. No hex editor, and a backup before every change.",
+      "metaDescription": "Keepsake is a free emulator game manager and save editor for Windows. One library for RPCS3, Lichii, Fritchii, Dolphin, Cemu, Vita3K and more, save editors for {tableCount} games including your own PS5 saves of GTA VI and LEGO Batman: Legacy of the Dark Knight, a one-click FPS fix for RPCS3 games, and real PS3 save decryption.",
       "platforms": [
         "Windows"
       ],
       "stack": "Tauri 2 · Rust",
       "highlights": [
         "Ten emulators, from PS3 and Switch 2 to Game Boy, in one library",
-        "Save editors for six games, no hex editor needed",
+        "Save editors for {tableCount} games, no hex editor needed",
+        "Edits your own PS5 saves, downloaded from the console and sent back",
         "One-click FPS fix for RPCS3 games, with Undo",
-        "Decrypts saves copied from a real PS3",
         "Big Picture for your controller, with an in-game overlay",
-        "Trophies from RPCS3 and Vita3K, with the date you earned them",
+        "Trophies from RPCS3, Vita3K and PlayStation Network, with trophy guides",
         "A backup before every change"
       ],
       "engineering": [
+        {
+          "title": "Editing saves on a real PS5",
+          "text": "A PS5 keeps its save keys to itself. Keepsake pairs with the console over Data Transfer, downloads the saves, has GarlicSaves decrypt them, and edits them with its own editors: GTA VI's JSON saves, and LEGO Batman's Unreal Engine saves, read and written back byte for byte. Every download is backed up and checked before anything changes, and sending stays locked until it is."
+        },
         {
           "title": "Saves from a real PS3",
           "text": "Saves copied off a PS3 are encrypted and signed. Keepsake decrypts them with each game's secure file ID and writes them back plain for RPCS3. Re-encrypting and re-signing is kept too, and tested against real saves."
@@ -156,106 +160,87 @@
         {
           "src": "assets/screens/keepsake/home.jpg",
           "device": "Windows",
-          "alt": "Home with LEGO Batman in the hero: Play, Edit Save, 88.9% complete, and Recently Saved games from RPCS3 and Lichii."
+          "alt": "Keepsake's home: LEGO Pirates of the Caribbean in the hero, 100% complete, with Play and Edit Save, and recently saved games below."
         },
         {
           "src": "assets/screens/keepsake/games.jpg",
           "device": "Windows",
-          "alt": "Games in a grid: games with saves first, then PlayStation 3 and Switch games with no saves yet."
+          "alt": "Games in a grid, games with saves first, filtered by emulator."
+        },
+        {
+          "src": "assets/screens/keepsake/ps5lego.jpg",
+          "device": "Windows",
+          "alt": "Editing a PS5 LEGO Batman: Legacy of the Dark Knight save: studs, Wayne Tech chips, skills, props and open-world collectibles."
+        },
+        {
+          "src": "assets/screens/keepsake/legomap.jpg",
+          "device": "Windows",
+          "alt": "The map of Gotham in the LEGO Batman editor: collectible pins in colour, each district outlined with how many of its collectibles the save has."
+        },
+        {
+          "src": "assets/screens/keepsake/bigpicture.jpg",
+          "device": "Windows",
+          "alt": "Big Picture: a row of games with the selected one larger, its console badge, Play, completion and time played."
+        },
+        {
+          "src": "assets/screens/keepsake/ps5game.jpg",
+          "device": "Windows",
+          "alt": "A PS5 game's page: trophies earned, time played, and Edit PS5 Save and Start Remote Play."
         },
         {
           "src": "assets/screens/keepsake/editor.jpg",
           "device": "Windows",
-          "alt": "Editing a LEGO Batman save: studs, levels, Mini-kits, Red Power Bricks, characters, vehicles, Extras, suit upgrades and Batman facts."
-        },
-        {
-          "src": "assets/screens/keepsake/characters.jpg",
-          "device": "Windows",
-          "alt": "The Batcomputer roster with each character’s portrait and price, bought or locked."
-        },
-        {
-          "src": "assets/screens/keepsake/indy.jpg",
-          "device": "Windows",
-          "alt": "LEGO Indiana Jones levels: story, parcel, 100% flags and Artefacts for each level of Raiders of the Lost Ark."
+          "alt": "Editing a LEGO Batman: The Videogame save: studs, levels, Mini-kits, Red Power Bricks, characters, vehicles, Extras, suit upgrades and Batman facts."
         }
       ],
       "tour": [
         {
           "shot": "assets/screens/keepsake/home.jpg",
           "title": "Every emulator, one library",
-          "text": "Keepsake finds the emulators you have and every game and save they keep, and shows each game with its own artwork from the Nintendo eShop, Steam or SteamGridDB. Press Play and the game starts straight away, without the emulator's game list."
+          "text": "Keepsake finds the emulators you have and every game and save they keep, and shows each game with its own artwork from the Nintendo eShop, Steam, PlayStation Network or SteamGridDB. Press Play and the game starts straight away, without the emulator's game list."
         },
         {
           "shot": "assets/screens/keepsake/games.jpg",
           "title": "Your whole collection at a glance",
-          "text": "Games with saves come first, then everything else you own, labelled by platform. Keepsake also lists saves whose game it can't find, so nothing gets lost."
+          "text": "Games with saves come first, then everything else you own, labelled by platform. Filter by emulator, and Keepsake also lists saves whose game it can't find, so nothing gets lost."
+        },
+        {
+          "shot": "assets/screens/keepsake/ps5lego.jpg",
+          "title": "Edit your own PS5 saves",
+          "text": "For GTA VI and LEGO Batman: Legacy of the Dark Knight, Keepsake downloads the saves from your PS5 over your home network, lets you edit them, and sends them back. Every download is backed up and checked first, and Send Unedited Saves always puts your saves back as they were."
+        },
+        {
+          "shot": "assets/screens/keepsake/legomap.jpg",
+          "title": "A map of Gotham",
+          "text": "Pick collectibles on a map of Gotham: each district shows how many of its collectibles your save has, pins show where each one is, and a district's collectibles can be collected or put back one by one."
+        },
+        {
+          "shot": "assets/screens/keepsake/bigpicture.jpg",
+          "title": "Big Picture for your controller",
+          "text": "A full-screen home that feels like a PS5's, with search, time played, trophies and saves, and an in-game overlay. Everything works with a controller."
+        },
+        {
+          "shot": "assets/screens/keepsake/ps5game.jpg",
+          "title": "Trophies and Remote Play",
+          "text": "Signed in to PlayStation Network, your PS5 and PS4 games show their trophies, which friends play them and a trophy guide for each trophy. Start Remote Play streams the game from your own console to this PC."
         },
         {
           "shot": "assets/screens/keepsake/editor.jpg",
           "title": "Edit saves without a hex editor",
-          "text": "Each supported game gets an editor built for it and laid out like the game: studs, levels, collectibles, characters, vehicles and upgrades. Quick actions finish a chapter or unlock everything at once."
-        },
-        {
-          "shot": "assets/screens/keepsake/characters.jpg",
-          "title": "With the game's own artwork",
-          "text": "Character portraits, shop icons and collectibles are read from your own copy of the game, so the editor looks like the game you're playing. Keepsake ships no game files."
-        },
-        {
-          "shot": "assets/screens/keepsake/indy.jpg",
-          "title": "Saves from a real PS3, too",
-          "text": "Saves copied off a PlayStation 3 are encrypted and signed. Keepsake decrypts them so RPCS3 can use them, and the backup it takes first keeps the encrypted original."
+          "text": "Each supported game gets an editor built for it and laid out like the game: studs, levels, collectibles, characters, vehicles and upgrades, with the game's own artwork read from your copy of the game. Quick actions finish a chapter or unlock everything at once."
         }
       ],
       "shotsNote": "Screenshots from Windows 11. The coloured window buttons are Keepsake's default look; Windows-style buttons are an option in Settings. Keepsake runs on Windows only.",
       "table": {
         "id": "save-editors",
         "title": "Supported Save Editors",
-        "intro": "Every game in your library gets its saves listed, backed up and restored. These games can also have their saves edited:",
-        "columns": [
-          "Game",
-          "Platform",
-          "Editions",
-          "What you can edit"
-        ],
-        "rows": [
-          [
-            "LEGO Batman: The Videogame",
-            "PlayStation 3 (RPCS3)",
-            "BLUS30175",
-            "Studs, story and 100% flags for every level, Red Power Bricks, Mini-kits, all 46 characters and 32 vehicles, 20 Extras, 15 suit upgrades and 54 Batman facts"
-          ],
-          [
-            "LEGO Indiana Jones: The Original Adventures",
-            "PlayStation 3 (RPCS3)",
-            "BLES00254, BLUS30141",
-            "Studs, story, parcels, Artefacts and 100% flags for 18 story and 3 bonus levels, all 83 characters and 24 Extras"
-          ],
-          [
-            "LEGO Pirates of the Caribbean: The Video Game",
-            "PlayStation 3 (RPCS3)",
-            "BLES01239, BLES01241, BLUS30744",
-            "Studs, story, Red Hats, Minikits and True Pirate for all 20 levels, all 80 characters and 20 Extras"
-          ],
-          [
-            "LEGO Batman 2: DC Super Heroes",
-            "PlayStation 3 (RPCS3)",
-            "BLES01613, NPEB01032",
-            "Studs, story, Citizens in Peril, Super Hero and Minikits for all 15 levels, the LEGO Gotham City bonus level, all 105 characters and vehicles, the 10 DLC characters and 20 Red Brick Extras"
-          ],
-          [
-            "The Legend of Zelda: Ocarina of Time",
-            "Switch 2 (Lichii, Fritchii)",
-            "0400486024DEC000",
-            "Rupees and wallet, hearts, magic, Gold Skulltulas, every item and upgrade, bottles, gear, Spiritual Stones, medallions, songs, keys and masks, in all six save slots"
-          ],
-          [
-            "The Legend of Zelda: The Minish Cap",
-            "Game Boy Advance (Mesen, mGBA)",
-            "Cartridge saves",
-            "Rupees and wallet, hearts, bombs, arrows, shells, swords, items, bottles, Elements, equipment, sword techniques, quest items and butterflies, in all three save files"
-          ]
-        ],
-        "note": "Saves from real PS3s and from RPCS3 both work. More games are on the way."
+        "source": "https://raw.githubusercontent.com/lilpatter/keepsake/main/save-editors.json",
+        "fields": [
+          "game",
+          "platform",
+          "editions",
+          "edits"
+        ]
       },
       "faq": [
         {
@@ -264,7 +249,11 @@
         },
         {
           "q": "Which games can Keepsake edit?",
-          "a": "LEGO Batman: The Videogame, LEGO Batman 2: DC Super Heroes, LEGO Indiana Jones: The Original Adventures and LEGO Pirates of the Caribbean on PS3, The Legend of Zelda: Ocarina of Time on Switch 2, and The Legend of Zelda: The Minish Cap on Game Boy Advance. Every other game still gets its saves listed, backed up and restored."
+          "a": "{tableGames}. Every other game still gets its saves listed, backed up and restored."
+        },
+        {
+          "q": "How does editing a PS5 save work?",
+          "a": "Open the game's page and choose Edit PS5 Save. Keepsake finds your PS5 on your home network, pairs with it once through Data Transfer, and downloads the game's saves. A free GarlicSaves account decrypts them, you edit them in Keepsake, and they go back to the PS5 the same way. Every download is backed up first, and Send Unedited Saves always puts your saves back exactly as they came off the PS5."
         },
         {
           "q": "What does Fix FPS do?",
@@ -306,20 +295,34 @@
             "only if you add your own key, for more artwork"
           ],
           [
+            "PlayStation Network",
+            "only if you sign in: your games, trophies, friends and their artwork"
+          ],
+          [
+            "GarlicSaves",
+            "only when you edit a PS5 save, to decrypt it and encrypt it again"
+          ],
+          [
+            "PowerPyx",
+            "the trophy guide for a trophy you open"
+          ],
+          [
             "GitHub",
-            "to check for and download updates"
+            "to check for and download updates, the map of Gotham, and the helper programs for PS5 transfers and Remote Play"
           ]
         ],
         "local": [
           "Your games and saves are found, read and edited on your PC only",
           "A backup of every save is kept on your PC before Keepsake changes it",
-          "In-game artwork is read from your own copy of each game"
+          "In-game artwork is read from your own copy of each game",
+          "Your PlayStation Network sign-in is kept on your PC, encrypted for your Windows user"
         ]
       },
       "updates": "Updates itself from its GitHub Releases page and checks each download against its SHA-256 hash before installing. You can turn this off under Settings › About.",
       "requirements": [
         "Windows 10 or 11, 64-bit",
         "At least one supported emulator, with your own games",
+        "Your own PS5 on the same network, to edit PS5 saves or use Remote Play",
         "The Microsoft Edge WebView2 runtime, which comes with Windows 11"
       ],
       "story": [

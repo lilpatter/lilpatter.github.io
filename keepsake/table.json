@@ -1,0 +1,56 @@
+{
+  "about": "The games Keepsake has a save editor for. Each full release copies this file to lilpatter/keepsake, where it updates the README's list, and the website (lilpatter.github.io/keepsake) builds its Supported Save Editors table from it. Add a game here when its editor ships.",
+  "intro": "Every game in your library gets its saves listed, backed up and restored. These games can also have their saves edited:",
+  "columns": ["Game", "Platform", "Editions", "What you can edit"],
+  "editors": [
+    {
+      "game": "Grand Theft Auto VI",
+      "platform": "PlayStation 5 (your own console)",
+      "editions": "PPSA01547, PPSA38500, PPSA29660",
+      "edits": "Money (cash, BuckMe checking and Family Savings), ammo, stats, weapons, consumables and missing ammo types, downloaded from your PS5 and sent back to it"
+    },
+    {
+      "game": "LEGO Batman: Legacy of the Dark Knight",
+      "platform": "PlayStation 5 (your own console)",
+      "editions": "PPSA16833",
+      "edits": "Studs, Wayne Tech chips, skills and Batcave props, every open-world collectible by district on a map of Gotham, each story mission's collectibles and the Batcave challenges, downloaded from your PS5 and sent back to it"
+    },
+    {
+      "game": "LEGO Batman: The Videogame",
+      "platform": "PlayStation 3 (RPCS3)",
+      "editions": "BLUS30175",
+      "edits": "Studs, story and 100% flags for every level, Red Power Bricks, Mini-kits, all 46 characters and 32 vehicles, 20 Extras, 15 suit upgrades and 54 Batman facts"
+    },
+    {
+      "game": "LEGO Batman 2: DC Super Heroes",
+      "platform": "PlayStation 3 (RPCS3)",
+      "editions": "BLES01613, NPEB01032",
+      "edits": "Studs, story, Citizens in Peril, Super Hero and Minikits for all 15 levels, the LEGO Gotham City bonus level, all 105 characters and vehicles, the 10 DLC characters and 20 Red Brick Extras"
+    },
+    {
+      "game": "LEGO Indiana Jones: The Original Adventures",
+      "platform": "PlayStation 3 (RPCS3)",
+      "editions": "BLES00254, BLUS30141",
+      "edits": "Studs, story, parcels, Artefacts and 100% flags for 18 story and 3 bonus levels, all 83 characters and 24 Extras"
+    },
+    {
+      "game": "LEGO Pirates of the Caribbean: The Video Game",
+      "platform": "PlayStation 3 (RPCS3)",
+      "editions": "BLES01239, BLES01241, BLUS30744",
+      "edits": "Studs, story, Red Hats, Minikits and True Pirate for all 20 levels, all 80 characters and 20 Extras"
+    },
+    {
+      "game": "The Legend of Zelda: Ocarina of Time",
+      "platform": "Switch 2 (Lichii, Fritchii)",
+      "editions": "0400486024DEC000",
+      "edits": "Rupees and wallet, hearts, magic, Gold Skulltulas, every item and upgrade, bottles, gear, Spiritual Stones, medallions, songs, keys and masks, in all six save slots"
+    },
+    {
+      "game": "The Legend of Zelda: The Minish Cap",
+      "platform": "Game Boy Advance (Mesen, mGBA)",
+      "editions": "Cartridge saves",
+      "edits": "Rupees and wallet, hearts, bombs, arrows, shells, swords, items, bottles, Elements, equipment, sword techniques, quest items and butterflies, in all three save files"
+    }
+  ],
+  "note": "Saves from real PS3s and from RPCS3 both work. PS5 saves need your own PS5 on the same network and a free GarlicSaves account. More games are on the way."
+}

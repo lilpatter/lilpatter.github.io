@@ -86,3 +86,10 @@ The pages are built from `projects.json` by `build.mjs`; don't edit `index.html`
   Details, Privacy, Releases and Questions. A tab only appears when it has content. Without JavaScript every
   tab's content shows in turn. `warning` shows as one line under the Download button that opens to the full text.
 - The GitHub profile's app tiles are generated from this same file once a day.
+
+An app's table can also come from a JSON file its own repository keeps, so it stays current without
+editing `projects.json`: `"table": { "title", "source": "<raw URL>", "fields": [one key per column] }`.
+The file holds `columns`, `intro`, `note` and the items (`editors`). Keepsake's save editors work this
+way, from `save-editors.json` in lilpatter/keepsake. The last list fetched is kept in `<id>/table.json`
+for building offline, and `{tableCount}` and `{tableGames}` anywhere in the app's entry become the
+number of items and their names.

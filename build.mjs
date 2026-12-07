@@ -10,6 +10,52 @@ const PUBLISHER = "PG";
 const GITHUB = "https://github.com/lilpatter";
 const { projects } = JSON.parse(await readFile("projects.json", "utf8"));
 
+// An app's table can come from a list its own repository keeps: "table": { "source": "<raw URL of a
+// JSON file>", "fields": [keys of each item, one per column] }. The file holds "columns", "intro",
+// "note" and the items (its "editors"). Keepsake's save editors work this way, so a new editor shows
+// up here with the release that brings it, without editing projects.json. The last list fetched is
+// kept in <id>/table.json, for building offline. Anywhere in the app's entry, {tableCount} becomes
+// how many items there are ("eight") and {tableGames} their names, grouped by platform.
+const NUMBER_WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
+const andJoin = (xs) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
+for (const p of projects) {
+  const t = p.table;
+  if (!t?.source) continue;
+  const kept = `${p.id}/table.json`;
+  let list = await fetch(t.source).then((r) => (r.ok ? r.json() : null), () => null);
+  if (Array.isArray(list?.editors) && list.editors.length) {
+    await mkdir(p.id, { recursive: true });
+    await writeFile(kept, JSON.stringify(list, null, 2) + "\n");
+  } else {
+    list = await readFile(kept, "utf8").then(JSON.parse, () => null);
+  }
+  const fields = t.fields || Object.keys(list?.editors?.[0] || {});
+  // Neither: the rows written in projects.json, if any.
+  list ||= { editors: (t.rows || []).map((r) => Object.fromEntries(fields.map((f, i) => [f, r[i]]))) };
+  const items = list.editors;
+  Object.assign(t, {
+    columns: list.columns || t.columns || fields,
+    intro: list.intro ?? t.intro,
+    note: list.note ?? t.note,
+    rows: items.map((e) => fields.map((f) => e[f] ?? "")),
+  });
+  // "Grand Theft Auto VI and LEGO Batman on PlayStation 5, LEGO Pirates on PlayStation 3, …"
+  const byPlatform = new Map();
+  for (const e of items) {
+    const platform = String(e.platform || "").replace(/\s*\(.*\)\s*$/, "");
+    byPlatform.set(platform, [...(byPlatform.get(platform) || []), e.game]);
+  }
+  const groups = [...byPlatform].map(([platform, games]) => (platform ? `${andJoin(games)} on ${platform}` : andJoin(games)));
+  const count = NUMBER_WORDS[items.length] || String(items.length);
+  const games = groups.length > 2 ? `${groups.slice(0, -1).join(", ")}, and ${groups.at(-1)}` : groups.join(", and ");
+  const fill = (v) =>
+    typeof v === "string" ? v.replaceAll("{tableCount}", count).replaceAll("{tableGames}", games)
+    : Array.isArray(v) ? v.map(fill)
+    : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fill(x)]))
+    : v;
+  Object.assign(p, fill(p));
+}
+
 // GitHub Pages lets browsers cache files for 10 minutes. A content hash in the URL makes
 // every page load the stylesheet and script it was built with, never a stale copy.
 const version = async (file) => createHash("sha256").update(await readFile(file)).digest("hex").slice(0, 10);
