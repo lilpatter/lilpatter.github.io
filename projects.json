@@ -336,7 +336,7 @@
       "name": "Catalyst",
       "icon": "assets/icons/catalyst.png",
       "accent": "#a78bfa",
-      "status": "in-development",
+      "status": "beta",
       "category": "Movie & TV App for iPhone, iPad, Mac and Apple TV",
       "featured": true,
       "tagline": "One home for movies and series.",

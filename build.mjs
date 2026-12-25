@@ -460,13 +460,13 @@ function appFeature(p) {
     </section>`;
 }
 
-// An app still in development: one row under the grid, so it reads as a preview, not a download.
+// An app in beta or still in development: one row under the grid, so it reads as a preview, not a download.
 function appPreview(p) {
   return `<li><a class="row upcoming-row" href="${esc(pageHref(p))}">
             ${icon(p, 44)}
             <span class="row-body">
               <span class="row-title">${esc(p.name)} <span class="row-tag">${esc(STATUS_LABEL[p.status] || p.status)}</span></span>
-              <span class="row-sub">${esc(p.tagline)} Coming to ${esc(andList(p.platforms.map((x) => DEVICE[x] || x)))}.</span>
+              <span class="row-sub">${esc(p.tagline)} ${p.status === "beta" ? "In beta for" : "Coming to"} ${esc(andList(p.platforms.map((x) => DEVICE[x] || x)))}.</span>
             </span>
             ${CHEVRON}
           </a></li>`;
@@ -476,10 +476,10 @@ function appPreview(p) {
 const FILTER_FROM = 7;
 
 function homePage() {
-  // Released apps lead; apps still in development get their own section below, so the first thing
+  // Released apps lead; apps in beta or still in development get their own section below, so the first thing
   // a visitor meets is something they can download today.
-  const released = projects.filter((p) => p.status !== "in-development");
-  const upcoming = projects.filter((p) => p.status === "in-development");
+  const released = projects.filter((p) => p.status === "available");
+  const upcoming = projects.filter((p) => p.status !== "available");
   const fams = [...new Set(released.flatMap(families))];
   const filter =
     fams.length > 1 && released.length >= FILTER_FROM
