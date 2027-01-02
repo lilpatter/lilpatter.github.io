@@ -94,7 +94,8 @@ img { display: block; max-width: 100%; height: auto; }
 h1, h2, h3 { margin: 0; text-wrap: balance; }
 :focus-visible { outline: 3px solid color-mix(in srgb, var(--blue) 55%, transparent); outline-offset: 3px; border-radius: 999px; }
 .wrap { max-width: var(--content); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
-main { position: relative; isolation: isolate; }
+/* Clipped sideways, so the blurred backdrop on app pages never makes a phone show the page wider than its screen */
+main { position: relative; isolation: isolate; overflow-x: clip; }
 
 /* Colour wash behind the top of the page, taken from the avatar or the app icon. */
 /* Three soft blobs in colours read from the image (see app.js), held still and kept faint:
@@ -313,8 +314,9 @@ a.row:active { background: var(--cell-pressed); }
   position: absolute; inset: -80px; width: calc(100% + 160px); height: calc(100% + 160px); max-width: none;
   object-fit: cover; filter: blur(70px) saturate(1.3); opacity: 0.2; pointer-events: none;
 }
-:root[data-theme="light"] .banner-blur { opacity: 0.28; }
-@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .banner-blur { opacity: 0.28; } }
+/* On white, a blurred dark screenshot only turns the panel grey */
+:root[data-theme="light"] .banner-blur { display: none; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .banner-blur { display: none; } }
 .banner-icon { display: block; width: 72px; margin-bottom: 20px; }
 .banner-icon .app-icon { width: 72px; height: 72px; }
 .banner-title { display: flex; align-items: center; gap: 12px; font-family: var(--font-display); font-size: clamp(34px, 4.2vw, 46px); line-height: 1.05; font-weight: 700; letter-spacing: -0.025em; }
@@ -322,7 +324,7 @@ a.row:active { background: var(--cell-pressed); }
 .banner-title .row-tag { vertical-align: 0; }
 .banner-text { margin: 8px 0 0; max-width: 30ch; font-size: 18px; line-height: 1.4; color: var(--label-2); }
 .banner-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
-.banner-meta { display: flex; flex-wrap: wrap; gap: 0 7px; margin: 16px 0 0; font-size: 13px; color: var(--label-3); }
+.banner-meta { display: flex; flex-wrap: wrap; gap: 0 7px; margin: 16px 0 0; font-size: 13px; color: var(--label-2); }
 .banner-window {
   position: relative; z-index: 1; align-self: end; margin: 64px -64px -56px 40px;
   border-radius: 10px; overflow: hidden; background: var(--shot-bg);
@@ -340,56 +342,46 @@ a.row:active { background: var(--cell-pressed); }
   .banner-window { margin: 32px -40px -32px 24px; }
 }
 
-/* Home: one card per app, like the game tiles in the apps: the screenshot on its own, the name under it */
-/* Two across, so the four apps under the banner make a whole grid */
-.app-grid.card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
-.app-card { display: flex; flex-direction: column; color: var(--label); -webkit-tap-highlight-color: transparent; }
-.card-shot {
-  position: relative; display: grid; place-items: center; aspect-ratio: 16 / 10; overflow: hidden;
-  border-radius: var(--r-card); background: var(--shot-bg); box-shadow: var(--card-shadow);
-}
-/* A crop of the screenshot: zoomed in on the content (see cardCrop in build.mjs) */
-.card-shot img {
-  position: absolute; top: calc((1 - var(--z, 1)) * var(--y, 0%)); left: calc((1 - var(--z, 1)) * var(--x, 100%));
-  width: calc(var(--z, 1) * 100%); height: calc(var(--z, 1) * 100%); max-width: none; object-fit: cover; object-position: top left;
-  transition: transform 0.6s var(--ease);
-}
-/* An app without screenshots shows its icon, centred on a wash of its accent colour. */
-.card-shot img.app-icon { position: static; width: 96px; height: 96px; }
-.card-shot:has(> .app-icon) { background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--accent, var(--blue)) 35%, transparent), transparent 70%), var(--shot-bg); }
-.card-body { display: flex; align-items: flex-start; gap: 12px; padding: 14px 2px 0; }
-.card-body > .app-icon { flex: none; width: 44px; height: 44px; }
-.card-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding-top: 2px; }
-.card-name { margin: 0; font-size: 16px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; transition: color 0.2s; }
-.card-tagline { font-size: 14px; line-height: 1.35; color: var(--label-2); }
 /* A small status tag, like the apps' tags */
 .row-tag { display: inline-block; padding: 1px 6px; border-radius: 5px; font-size: 10px; font-weight: 700; line-height: 16px; letter-spacing: 0.03em; text-transform: uppercase; vertical-align: 2px; color: var(--label-2); background: var(--fill-2); }
-/* Hover: the screenshot lifts and glows in the app's own colour (set per card from its icon), then
-   the glow breathes gently while the pointer stays. Reduce Motion keeps the glow and drops the movement. */
-.card-shot { transition: transform 0.45s var(--spring), box-shadow 0.45s var(--ease); }
-.card-body .app-icon { transition: transform 0.45s var(--spring); }
-@keyframes card-glow {
-  from { box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 65%, transparent), 0 10px 36px -4px color-mix(in srgb, var(--accent) 38%, transparent); }
-  to { box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 85%, transparent), 0 14px 56px 2px color-mix(in srgb, var(--accent) 55%, transparent); }
+/* Home: a shelf of cards, one per app: its icon, its name and what it does, and its own Download button */
+.shelf { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.shelf-card { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: var(--r-card); background: var(--cell); box-shadow: var(--card-shadow); transition: box-shadow 0.25s; }
+.shelf-cover {
+  position: relative; display: grid; place-items: center; aspect-ratio: 16 / 10; overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--accent, var(--blue)) 13%, transparent), transparent 62%);
 }
+.shelf-cover .app-icon { width: 104px; height: 104px; transition: opacity 0.25s; }
+.shelf-window { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; opacity: 0; transition: opacity 0.25s; }
+.shelf-text { display: flex; flex-direction: column; flex: 1; padding: 16px 18px 18px; }
+.shelf-text h3 { display: flex; align-items: center; gap: 8px; font-size: 17px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; }
+.shelf-text h3 a { color: inherit; }
+/* The whole card opens the app's page; Download sits above that link */
+.shelf-text h3 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-card); }
+.shelf-text h3 a:focus-visible { outline: none; }
+.shelf-card:has(h3 a:focus-visible) { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, var(--blue)) 80%, transparent); }
+.shelf-text p { margin: 3px 0 0; font-size: 14px; line-height: 1.4; color: var(--label-2); text-wrap: pretty; }
+.shelf-get { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: auto; padding-top: 16px; font-size: 13px; color: var(--label-2); }
+.shelf-get .btn { position: relative; z-index: 1; min-height: 34px; background: var(--fill-2); }
+.shelf-get .btn:hover { background: var(--label); color: var(--bg); }
+.shelf-get .btn svg { width: 14px; height: 14px; }
+.shelf-get i { margin: 0 6px; font-style: normal; }
 @media (hover: hover) {
-  .app-card:hover .card-shot {
-    transform: translateY(-4px);
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 65%, transparent), 0 10px 36px -4px color-mix(in srgb, var(--accent) 38%, transparent);
-    animation: card-glow 1.8s ease-in-out 0.45s infinite alternate;
-  }
-  .app-card:hover .card-shot img { transform: scale(1.03); }
-  .app-card:hover .card-body .app-icon { transform: translateY(-2px) scale(1.04); }
+  .shelf-card:hover { box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent, var(--blue)) 55%, transparent); }
+  .shelf-card:hover .shelf-window { opacity: 1; }
+  .shelf-card:hover .shelf-window + .app-icon { opacity: 0; }
 }
-.app-card:focus-visible { outline: none; }
-.app-card:focus-visible .card-shot { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 80%, transparent); }
-@media (prefers-reduced-motion: reduce) {
-  .card-shot, .card-shot img, .card-body .app-icon { transition: none; }
-  .app-card:hover .card-shot, .app-card:hover .card-shot img, .app-card:hover .card-body .app-icon { transform: none; animation: none; }
-}
+@media (max-width: 860px) { .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) {
-  .app-grid.card-grid { grid-template-columns: 1fr; gap: 24px; }
+  /* One short row per app on a phone */
+  .shelf { grid-template-columns: 1fr; gap: 14px; }
+  .shelf-card { flex-direction: row; align-items: flex-start; }
+  .shelf-cover { aspect-ratio: auto; flex: none; padding: 18px 0 18px 16px; overflow: visible; background: none; }
+  .shelf-cover .app-icon { width: 64px; height: 64px; }
+  .shelf-window { display: none; }
+  .shelf-card:hover .shelf-window + .app-icon { opacity: 1; }
 }
+@media (prefers-reduced-motion: reduce) { .shelf-card, .shelf-window, .shelf-cover .app-icon { transition: none; } }
 
 /* Home: "In the Works", one row per app still in development */
 .upcoming-row { --inset: 72px; padding: 12px 14px; }
@@ -428,8 +420,14 @@ a.row:active { background: var(--cell-pressed); }
   -webkit-mask-image: radial-gradient(ellipse 62% 56% at 36% 48%, #000 0%, rgba(0, 0, 0, 0.7) 40%, transparent 100%);
   mask-image: radial-gradient(ellipse 62% 56% at 36% 48%, #000 0%, rgba(0, 0, 0, 0.7) 40%, transparent 100%);
 }
-:root[data-theme="light"] .app-hero .banner-blur { opacity: 0.6; }
-@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .app-hero .banner-blur { opacity: 0.6; } }
+:root[data-theme="light"] .app-hero .banner-blur { display: block; opacity: 0.16; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .app-hero .banner-blur { display: block; opacity: 0.16; } }
+/* The app's window beside its name, as in the banner on the home page; under it on a narrow screen */
+@media (min-width: 861px) {
+  .app-hero:has(.hero-window) { display: grid; grid-template-columns: minmax(300px, 0.8fr) minmax(0, 1.2fr); align-items: center; gap: 40px; }
+}
+.hero-window { margin: 24px 0 0; align-self: center; }
+.skeleton .hero-window { aspect-ratio: 16 / 10; background: var(--sk); box-shadow: none; }
 .app-hero .banner-text { max-width: 44ch; }
 .app-desc { margin: 26px 4px 0; max-width: 700px; font-size: 19px; line-height: 1.45; letter-spacing: -0.026em; }
 .app-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 30px; align-items: start; }
@@ -492,7 +490,7 @@ html[data-transition="to-content"]::view-transition-new(root) { animation: vt-fa
 @keyframes vt-fade-out { to { opacity: 0; } }
 
 /* Content rises in, one block after another */
-main.is-entering :is(.page-head > *, .banner, .section-head, .app-grid > li, .app-hero, .app-section) {
+main.is-entering :is(.page-head > *, .banner, .section-head, .app-grid > li, .shelf > li, .app-hero, .app-section) {
   animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   animation-delay: calc(var(--i, 0) * 50ms);
 }
@@ -595,7 +593,7 @@ kbd { font: 600 12px/1 var(--font); letter-spacing: 0; padding: 4px 7px; border-
   ::view-transition-group(app-icon) { animation: none; }
   ::view-transition-old(root), html[data-transition]::view-transition-old(root) { animation: vt-fade-out 0.25s ease both; }
   ::view-transition-new(root), html[data-transition]::view-transition-new(root) { animation: vt-fade 0.25s ease both; }
-  main.is-entering :is(.page-head > *, .banner, .section-head, .app-grid > li, .app-hero, .app-section) { animation-name: vt-fade; animation-duration: 0.4s; }
+  main.is-entering :is(.page-head > *, .banner, .section-head, .app-grid > li, .shelf > li, .app-hero, .app-section) { animation-name: vt-fade; animation-duration: 0.4s; }
   .app-tile .app-icon { transition: none; }
   .sk { background: var(--sk-hi); animation: pulse 1.6s ease-in-out infinite; }
   .palette[open] { animation: vt-fade 0.2s ease both; }

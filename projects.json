@@ -2,11 +2,6 @@
   "projects": [
     {
       "id": "applock",
-      "cardCrop": {
-        "x": 50,
-        "y": 45,
-        "zoom": 1.1
-      },
       "name": "App Lock",
       "icon": "assets/icons/applock.png",
       "status": "available",
@@ -102,7 +97,8 @@
       "story": [
         "iPhone can keep an app behind Face ID, so handing someone your phone doesn't hand them your messages. The Mac has nothing like it: any app that's open is open to whoever sits down.",
         "App Lock brings Require Face ID to the Mac. Pick the apps, and they stay covered until you touch Touch ID, wherever their windows go."
-      ]
+      ],
+      "cardShot": "assets/screens/applock/main.jpg"
     },
     {
       "id": "keepsake",
@@ -337,15 +333,16 @@
       "icon": "assets/icons/catalyst.png",
       "accent": "#a78bfa",
       "status": "beta",
-      "category": "Movie & TV App for iPhone, iPad, Mac and Apple TV",
+      "category": "Movie & TV App for iPhone, iPad, Mac, Apple TV and Android",
       "featured": true,
       "tagline": "One home for movies and series.",
-      "description": "A native app for iPhone, iPad, Mac and Apple TV. Discover what to watch, keep your place across devices, and play from the sources you already use.",
+      "description": "A native app for iPhone, iPad, Mac, Apple TV and Android. Discover what to watch, keep your place across devices, and play from the sources you already use.",
       "platforms": [
         "iOS",
         "iPadOS",
         "macOS",
-        "tvOS"
+        "tvOS",
+        "Android"
       ],
       "stack": "Swift",
       "highlights": [
@@ -395,7 +392,7 @@
         {
           "src": "assets/screens/catalyst/mac-home.jpg",
           "device": "Mac",
-          "alt": "Home on Mac with Slow Horses in the hero, the sidebar with Downloads, Watch plans, Movies, TV Shows and custom lists."
+          "alt": "Catalyst on the Mac: Home, with Dexter: Resurrection featured above Continue Watching."
         },
         {
           "src": "assets/screens/catalyst/mac-detail.jpg",
@@ -426,7 +423,10 @@
       "story": [
         "What to watch next is spread across streaming services, media servers and add-ons, and every device keeps its own idea of where you stopped.",
         "Catalyst brings them into one native app for iPhone, iPad, Mac and Apple TV, and keeps your place in sync across all of them."
-      ]
+      ],
+      "releases": "https://github.com/lilpatter/catalyst-releases/releases/latest",
+      "get": "https://catalystapp.pages.dev/#get",
+      "summary": "Catalyst for movies and series"
     },
     {
       "id": "hangar",
@@ -697,11 +697,6 @@
     },
     {
       "id": "parley",
-      "cardCrop": {
-        "x": 0,
-        "y": 0,
-        "zoom": 1.7
-      },
       "name": "Parley",
       "icon": "assets/icons/parley.png",
       "status": "available",

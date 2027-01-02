@@ -250,7 +250,7 @@ function wireTour() {
 function playEntrance() {
   const main = document.querySelector("main");
   const parts = main.querySelectorAll(
-    ".page-head > *, .banner, .section-head, .app-grid > li, .app-hero, .app-desc, .app-columns > div"
+    ".page-head > *, .banner, .section-head, .app-grid > li, .shelf > li, .app-hero, .app-desc, .app-columns > div"
   );
   parts.forEach((el, i) => el.style.setProperty("--i", i));
   main.classList.remove("is-entering");
@@ -334,6 +334,7 @@ function skeleton(path) {
             ${app ? `<h1 class="app-name">${esc(app.name)}</h1><p class="banner-text">${esc(app.tagline)}</p>` : `<span class="sk sk-title"></span><span class="sk sk-line w60"></span>`}
             <div class="banner-actions"><span class="sk sk-pill"></span></div>
           </div>
+          <div class="banner-window hero-window"></div>
         </div>
         <div class="app-section"><span class="sk sk-title sm"></span><div class="sk-para">${bars(2, "w90")}${bars(1, "w60")}</div></div>
         <div class="app-section"><span class="sk sk-title sm"></span>
@@ -351,7 +352,7 @@ function skeleton(path) {
       <section class="feature-banner wrap skeleton"><div class="banner"></div></section>
       <section class="section wrap skeleton">
         <div class="section-head"><span class="sk sk-title sm"></span></div>
-        <ul class="app-grid card-grid">${`<li><div class="app-card"><span class="card-shot"></span><span class="card-body"><span class="sk sk-glyph"></span><span class="sk-stack"><span class="sk sk-line w50"></span><span class="sk sk-line w70"></span></span></span></div></li>`.repeat(Math.max(APPS.length - 2, 1))}</ul>
+        <ul class="shelf">${`<li class="shelf-card"><div class="shelf-cover"><span class="sk sk-app"></span></div><div class="shelf-text"><span class="sk sk-line w50"></span><span class="sk sk-line w70"></span><div class="shelf-get"><span class="sk sk-pill sm"></span></div></div></li>`.repeat(Math.max(APPS.length - 1, 1))}</ul>
       </section>`,
   };
 }
@@ -451,7 +452,8 @@ function wireRouter() {
     const url = internalUrl(a);
     if (!url) return;
     e.preventDefault();
-    navigate(url, { sourceIcon: a.querySelector(".app-icon") });
+    // On a home card the link is the name, so the icon to fly comes from the card around it.
+    navigate(url, { sourceIcon: (a.closest(".shelf-card") || a).querySelector(".app-icon") });
   });
 
   const prefetch = (e) => {

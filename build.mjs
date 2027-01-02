@@ -402,52 +402,69 @@ const cardShot = (p) => {
   return p.cardShot || (WIDE.map((d) => shots.find((s) => s.device === d)).find(Boolean) || shots[0])?.src;
 };
 
-// Home cards are laid out like the game tiles in the apps: a cropped screenshot on its own, then the
-// icon, name and what it does underneath. The crop drops the window's sidebar and zooms in on the
-// content, so the screenshot reads at card size. "cardCrop": { "x", "y", "zoom" } in projects.json
-// moves it (x and y from 0 to 100, the point of the screenshot kept in view).
-const cropStyle = (p) => {
-  const c = { x: 100, y: 0, zoom: 1.2, ...(p.cardCrop || {}) };
-  return `--x:${c.x}%;--y:${c.y}%;--z:${c.zoom}`;
-};
+// Width and height of a JPEG, so each screenshot holds its real space before it loads.
+async function jpegSize(path) {
+  const b = await readFile(path);
+  for (let i = 2; i < b.length; ) {
+    if (b[i] !== 0xff) { i++; continue; }
+    const m = b[i + 1];
+    if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return { width: b.readUInt16BE(i + 7), height: b.readUInt16BE(i + 5) };
+    i += m === 0xff ? 1 : m >= 0xd0 && m <= 0xd9 ? 2 : 2 + b.readUInt16BE(i + 2);
+  }
+  return { width: 1600, height: 1000 };
+}
+const shotSizes = Object.fromEntries(await Promise.all(projects.map(cardShot).filter(Boolean).map(async (s) => [s, await jpegSize(s)])));
+const sizeAttrs = (shot) => `width="${shotSizes[shot].width}" height="${shotSizes[shot].height}"`;
 
-// A home card: the screenshot, then the icon, name and one line, the same on every card so they line up.
-// Status, platform and caveats such as "Unofficial client" are on the app's own page, not repeated here.
-// The screenshot loads with the page (there are only a few), so no card shows up empty while scrolling.
+// A home card: the app's icon up front, with its window showing on hover, then its name, one line and its own
+// Download button. The name's link covers the card, and Download sits above it.
+// Status and caveats such as "Unofficial client" are on the app's own page, not repeated here.
 function appShowcase(p) {
   const shot = cardShot(p);
-  const accent = accents[p.id] ? `--accent:${esc(accents[p.id])};` : "";
-  return `<li data-families="${esc(families(p).join(" "))}">
-          <a class="app-card" href="${esc(pageHref(p))}" style="${accent}${cropStyle(p)}">
-            <span class="card-shot">${shot ? `<img src="${esc(asset(shot))}" alt="" decoding="async">` : icon(p, 96)}</span>
-            <span class="card-body">
-              ${icon(p, 44)}
-              <span class="card-text">
-                <h3 class="card-name">${esc(p.name)}</h3>
-                <span class="card-tagline">${esc(p.tagline)}</span>
-              </span>
-            </span>
+  const release = releases[p.id];
+  const accent = accents[p.id] ? ` style="--accent:${esc(accents[p.id])}"` : "";
+  const href = downloadHref(p);
+  const platform = windowsOnly(p) ? "Windows" : macOnly(p) ? "Mac" : andList(p.platforms.map((x) => DEVICE[x] || x));
+  const note = [platform, release?.size && formatSize(release.size)].filter(Boolean);
+  return `<li class="shelf-card" data-families="${esc(families(p).join(" "))}"${accent}>
+          <a class="shelf-cover" href="${esc(pageHref(p))}" tabindex="-1" aria-hidden="true">
+            ${shot ? `<img class="shelf-window" src="${esc(asset(shot))}" alt="" loading="lazy" decoding="async">` : ""}
+            ${icon(p, 104)}
           </a>
+          <div class="shelf-text">
+            <h3><a href="${esc(pageHref(p))}">${esc(p.name)}</a>${p.spotlight ? `<span class="row-tag">${esc(p.spotlight.label || "New")}</span>` : ""}</h3>
+            <p>${esc(p.tagline)}</p>
+            <div class="shelf-get">
+              ${href ? `<a class="btn btn-plain" href="${esc(href)}" aria-label="Download ${esc(p.name)} for ${esc(platform)}">${GLYPH_SVG.download}Download</a>` : ""}
+              <span>${note.map(esc).join('<i aria-hidden="true">·</i>')}</span>
+            </div>
+          </div>
         </li>`;
 }
 
 // The app at the top of the home page: its icon, name and what it does on a plain panel, like the
-// apps' own cards, with its real window beside them, whole, the way it looks on your desktop. It's the spotlight app if
-// there is one, otherwise the first app in projects.json.
+// apps' own cards, with its real window beside them, whole, the way it looks on your desktop. It's the app marked "featured" in
+// projects.json, then the spotlight app, otherwise the first one.
 function appFeature(p) {
   const shot = cardShot(p);
-  const release = releases[p.id];
+  const release = releases[p.id] || featuredRelease;
   const accent = accents[p.id] ? `--accent:${esc(accents[p.id])};` : "";
-  // The version leads the small print; a spotlight app gets the apps' small "New" tag beside its name.
-  const meta = [release && `Version ${release.version}`, release?.size && formatSize(release.size), systemLine(p), "Free"].filter(Boolean);
-  const href = downloadHref(p);
+  // The version leads the small print. An app with its own site for downloads has a file per device, so its
+  // devices are listed instead of one size.
+  const meta = [
+    release && `Version ${release.version}`,
+    !p.get && release?.size && formatSize(release.size),
+    systemLine(p) || andList(p.platforms.map((x) => DEVICE[x] || x)),
+  ].filter(Boolean);
+  const tag = p.status !== "available" ? STATUS_LABEL[p.status] || p.status : p.spotlight ? p.spotlight.label || "New" : "";
+  const href = p.get || downloadHref(p);
   const alt = (p.screenshots || []).find((x) => x.src === shot)?.alt || `${p.name} on ${macOnly(p) ? "a Mac" : "Windows"}`;
   return `<section class="feature-banner wrap" aria-labelledby="feature-title">
       <div class="banner" style="${accent}">
         ${shot ? `<img class="banner-blur" src="${esc(asset(shot))}" alt="" aria-hidden="true" decoding="async">` : ""}
         <div class="banner-body">
           <a class="banner-icon" href="${esc(pageHref(p))}" tabindex="-1" aria-hidden="true">${icon(p, 76)}</a>
-          <h2 class="banner-title" id="feature-title"><a href="${esc(pageHref(p))}">${esc(p.name)}</a>${p.spotlight ? `<span class="row-tag">${esc(p.spotlight.label || "New")}</span>` : ""}</h2>
+          <h2 class="banner-title" id="feature-title"><a href="${esc(pageHref(p))}">${esc(p.name)}</a>${tag ? `<span class="row-tag">${esc(tag)}</span>` : ""}</h2>
           <p class="banner-text">${esc(p.tagline)}</p>
           <div class="banner-actions">
             ${href ? `<a class="btn btn-primary" href="${esc(href)}">${GLYPH_SVG.download}Download</a>` : ""}
@@ -455,7 +472,7 @@ function appFeature(p) {
           </div>
           ${meta.length > 1 ? `<p class="banner-meta">${meta.map(esc).join('<span aria-hidden="true">·</span>')}</p>` : ""}
         </div>
-        ${shot ? `<figure class="banner-window"><img src="${esc(asset(shot))}" alt="${esc(alt)}" width="1600" height="1000" decoding="async" fetchpriority="high"></figure>` : ""}
+        ${shot ? `<figure class="banner-window"><img src="${esc(asset(shot))}" alt="${esc(alt)}" ${sizeAttrs(shot)} decoding="async" fetchpriority="high"></figure>` : ""}
       </div>
     </section>`;
 }
@@ -472,14 +489,18 @@ function appPreview(p) {
           </a></li>`;
 }
 
+const featured = projects.find((p) => p.featured) || projects.find((p) => p.spotlight) || projects.find((p) => p.status === "available");
+// "releases" in projects.json: where to read the version of a featured app whose downloads are on its own site.
+const featuredRelease = featured?.releases ? await githubReleases({ links: [{ kind: "download", url: featured.releases }] }) : null;
+
 // The platform filter only earns its place once there are enough apps to sift through.
 const FILTER_FROM = 7;
 
 function homePage() {
-  // Released apps lead; apps in beta or still in development get their own section below, so the first thing
-  // a visitor meets is something they can download today.
+  // The featured app leads, then the released ones. Any other app in beta or still in development gets its
+  // own section below.
   const released = projects.filter((p) => p.status === "available");
-  const upcoming = projects.filter((p) => p.status !== "available");
+  const upcoming = projects.filter((p) => p.status !== "available" && p !== featured);
   const fams = [...new Set(released.flatMap(families))];
   const filter =
     fams.length > 1 && released.length >= FILTER_FROM
@@ -488,14 +509,14 @@ function homePage() {
           ${["All", ...fams].map((f, i) => `<button type="button" role="radio" aria-checked="${i === 0}" data-family="${esc(f)}">${esc(f)}</button>`).join("\n          ")}
         </div>`
       : "";
-  const winCount = released.filter(windowsOnly).length;
   const macCount = released.filter(macOnly).length;
   // The banner's app leads; the grid holds the rest, so no app is shown twice.
-  const featured = released.find((p) => p.spotlight) || released[0];
-  const rest = released.filter((p) => p !== featured);
+  const others = released.filter((p) => p !== featured);
+  const rest = [...others.filter(windowsOnly), ...others.filter((p) => !windowsOnly(p))];
+  const small = `${countWord(others.length)} small app${others.length === 1 ? "" : "s"} for Windows${macCount ? " and Mac" : ""}`;
   const body = `    <header class="page-head wrap">
       <h1 class="large-title" id="page-title" tabindex="-1">Apps</h1>
-      <p class="page-sub">${capital(countWord(winCount))} free Windows apps for games and emulators${macCount ? `, and ${countWord(macCount)} for the Mac` : ""}, from one developer. No accounts, no ads, no telemetry.</p>
+      <p class="page-sub">${featured?.summary ? `${esc(featured.summary)}, and ${small}` : capital(small)}. All free, from one developer.</p>
     </header>
 
     ${featured ? appFeature(featured) : ""}
@@ -505,7 +526,7 @@ function homePage() {
         <h2 class="title-2" id="apps-title">${featured ? "More Apps" : "Apps"}</h2>
         ${filter}
       </div>
-      <ul class="app-grid card-grid" id="app-list">
+      <ul class="shelf" id="app-list">
         ${rest.map(appShowcase).join("\n        ")}
       </ul>
     </section>
@@ -534,7 +555,7 @@ ${upcoming.length ? `
     title: `${PUBLISHER} — Lightweight Windows and Mac apps`,
     // What the apps do, not just their names: this is the line under the link in search results.
     description:
-      `Free, lightweight Windows apps by ${PUBLISHER}: Keepsake (emulator game manager and save editor), Hangar (Steam account switcher), Verdant (NVIDIA driver updates without the NVIDIA App), Prism (per-game colour profiles) and Parley (a light Discord client), and App Lock for the Mac (lock apps behind Touch ID).`,
+      `Free apps by ${PUBLISHER}: Catalyst (movies and series on iPhone, iPad, Mac, Apple TV and Android), Keepsake (emulator game manager and save editor), Hangar (Steam account switcher), Verdant (NVIDIA driver updates without the NVIDIA App), Prism (per-game colour profiles) and Parley (a light Discord client), and App Lock for the Mac (lock apps behind Touch ID).`,
     jsonld: {
       "@context": "https://schema.org",
       "@type": "Organization",
@@ -803,8 +824,8 @@ function appPage(p) {
 
   const accent = accents[p.id] ? `--accent:${esc(accents[p.id])}; --on-accent:${labelOn(accents[p.id])}` : "";
   const shot = cardShot(p);
-  // Behind the header, a blurred copy of a wide screenshot that fades into the page; the screenshots
-  // themselves are in the Overview tab. An app with only phone screenshots goes without.
+  // Beside the name, the app's window, over a blurred copy of it that fades into the page; the other
+  // screenshots are in the Overview tab. An app with only phone screenshots goes without.
   const wide = shot && (p.screenshots || []).find((x) => x.src === shot && WIDE.includes(x.device));
   const download = primary
     ? `<a class="btn btn-filled" href="${esc(primary.kind === "download" ? downloadHref(p) : primary.url)}">${primary.kind === "download" ? GLYPH_SVG.download : ""}${esc(primary.kind === "download" && windowsOnly(p) ? "Download for Windows" : primary.kind === "download" && macOnly(p) ? "Download for Mac" : primary.label)}</a>`
@@ -898,6 +919,7 @@ ${tour(p) || gallery(p)}${features ? `      <section class="app-section" aria-la
           ].filter(Boolean).join('<span aria-hidden="true"> · </span>')}</p>` : ""}
           ${warning(p)}
         </div>
+        ${wide ? `<figure class="banner-window hero-window"><img src="${esc(asset(shot))}" alt="${esc(wide.alt || `${p.name}'s window`)}" ${sizeAttrs(shot)} decoding="async"></figure>` : ""}
       </header>
 ${tabs.length > 1 ? `
       <div class="app-tabs" role="tablist" aria-label="${esc(p.name)}" hidden>

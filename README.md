@@ -56,15 +56,17 @@ The pages are built from `projects.json` by `build.mjs`; don't edit `index.html`
   - `badge`: a caveat shown next to the status everywhere the app appears, for example `"Unofficial client"`.
   - Memory or speed figures: say what was measured (working set, private memory) and how, in the Under the Hood notes.
   - `video`: `{ "src", "poster", "caption" }`, a short screen recording (MP4) shown above the screenshots. It only plays when clicked.
-  - `cardShot`: which screenshot the home page card uses. By default it's the first Windows or Mac one.
+  - `cardShot`: the window shown when you point at the app's home card, and beside its name on its own page.
+    By default it's the first Windows or Mac screenshot.
   - `redirect`: a URL. For an app with its own website (Catalyst): every link to it goes there, and `/<id>/`
     becomes a redirect to it instead of an app page.
-  - `cardCrop`: `{ "x", "y", "zoom" }`, the part of that screenshot the home card shows (x and y from 0 to 100).
-    By default the card zooms in 1.2× from the right, which drops the app's sidebar.
+  - `featured`: `true` puts the app in the big banner at the top of the home page, whatever its status. One app at a time.
+    With it, `summary` is how the line under "Apps" introduces it, `get` is where the banner's Download button goes, and
+    `releases` is the GitHub releases page its version is read from, when the downloads live on the app's own site.
   - `category`: what kind of app it is, in the words people search with, for example
     `"Steam Account Switcher for Windows"`. It leads the page title and the search data; it isn't shown on the page.
   - `metaDescription`: the line under the link in search results, if it should differ from `description`.
-  - `spotlight`: `{ "label", "title" }` announces the app: its home card glows with a "New" flag, and it gets a wide
+  - `spotlight`: `{ "label", "title" }` announces the app: its home card gets a "New" tag, and it gets a wide
     glowing tile first on the GitHub profile. Give it to one app at a time, and move that app to the top of `projects.json`
     so it leads everywhere. Remove it when the news is old.
   - `tour`: `[{ "shot", "title", "text" }]`: feature, screenshot, explanation, in place of the screenshot gallery.
